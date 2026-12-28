@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="View details for a found item on campus.">
+    <title>House Keys | Campus Lost &amp; Found</title>
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="CSS/common.css">
+    <link rel="stylesheet" href="CSS/item-detail.css">
+    <script src="Js/item-detail.js" defer></script>
+</head>
+
+<body class="detail-page">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Campus Lost and Found home">
+                <span class="brand-mark" aria-hidden="true"><img src="image/hero-image/logo.png" alt=""></span>
+                <span class="brand-copy"><strong>Campus</strong><strong>Lost &amp; Found</strong><small>Report · Search ·
+                        Reclaim</small></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link nav-current" href="brows.html" aria-current="page">Browse</a>
+                <a class="nav-link" href="report.html">Report</a>
+                <a class="nav-link" href="my-item.html">My Items</a>
+                <a class="nav-link" href="login.html">Log in</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="detail-main">
+        <div class="detail-inner">
+            <a class="detail-back-link" href="brows.html">← Back to Browse</a>
+
+            <article class="detail-layout" aria-labelledby="item-title">
+                <div class="detail-image">
+                    <img id="item-image" src="image/key.png" alt="Set of house keys">
+                </div>
+
+                <div class="detail-copy">
+                    <div class="detail-labels">
+                        <span class="status status-found" id="item-status">Found</span>
+                        <span class="detail-sample-label" id="item-note">Sample data</span>
+                    </div>
+                    <h1 id="item-title">House Keys</h1>
+                    <p class="detail-description" id="item-description">Three keys on a green ring with a small bell.</p>
+
+                    <dl class="detail-facts">
+                        <div><dt>Status</dt><dd id="item-status-detail">Found</dd></div>
+                        <div><dt>Category</dt><dd id="item-category">Keys</dd></div>
+                        <div><dt>Location</dt><dd id="item-location">Bus Stop</dd></div>
+                        <div><dt>Date</dt><dd id="item-date">17 Dec 2026</dd></div>
+                        <div><dt>Reported</dt><dd id="item-reported">17 Dec 2026</dd></div>
+                    </dl>
+
+                    <div class="detail-actions">
+                        <a class="button button-primary" href="login.html">Submit Claim Request</a>
+                        <a class="button button-secondary" href="brows.html">Back to Browse</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong>Campus Lost &amp; Found</strong>
+                <p><a href="report.html">Report</a> | <a href="brows.html">Search</a> | <a href="my-item.html">Reclaim</a></p>
+            </div>
+            <span class="footer-credit">Team 5 · WEP Generation 2027</span>
+        </div>
+    </footer>
+</body>
+
+</html>
