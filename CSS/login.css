@@ -1,0 +1,224 @@
+/* Styles used only by login.html. Load after common.css. */
+
+.toggle-password:focus-visible,
+.link-strong:focus-visible,
+.checkbox input:focus-visible {
+    outline: 3px solid #1852ce40;
+    outline-offset: 2px;
+}
+
+.segmented.login-role-toggle {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-demo-note button {
+    padding: 0;
+    border: 0;
+    color: var(--blue);
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 10px;
+    background: var(--pale-blue);
+}
+
+.login-help {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.login-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 28px;
+    padding-top: 42px;
+    padding-bottom: 48px;
+}
+
+.login-page {
+    background: url("../image/bg-login.png") center / cover fixed no-repeat;
+}
+
+.welcome-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px;
+    border-radius: 20px;
+    background: transparent;
+}
+
+.welcome-title {
+    margin: 24px 0 12px;
+    color: var(--white);
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.12;
+    text-shadow: 0 2px 8px rgba(9, 39, 104, .5);
+}
+
+.welcome-highlight {
+    color: var(--gold);
+}
+
+.welcome-text {
+    color: var(--white);
+    font-size: 17px;
+    text-shadow: 0 1px 5px rgba(9, 39, 104, .75);
+}
+
+.login-card {
+    padding: 40px;
+}
+
+.login-title {
+    margin-bottom: 6px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.login-subtitle {
+    margin-bottom: 24px;
+    color: var(--muted);
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap .input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    border: 0;
+    color: var(--blue);
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.checkbox {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.checkbox input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.login-options .login-help {
+    text-align: right;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 22px 0 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+    content: "";
+}
+
+.divider + .login-help {
+    margin: 0;
+    text-align: center;
+}
+
+.link-strong {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.form-error {
+    margin-bottom: 14px;
+}
+
+.login-footnote {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .login-layout {
+            grid-template-columns: 1fr;
+        }
+}
+
+@media (max-width: 640px) {
+    .page {
+            padding-top: 28px;
+            padding-bottom: 42px;
+        }
+
+    .card {
+            padding: 24px;
+        }
+
+    .welcome-panel {
+            padding: 24px;
+        }
+
+    .login-layout {
+            padding-top: 24px;
+        }
+
+    .login-options {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+    .login-options .login-help {
+            text-align: left;
+        }
+
+    .login-card {
+            padding: 24px;
+        }
+}
