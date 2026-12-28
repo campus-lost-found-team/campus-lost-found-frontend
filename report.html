@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Report a lost or found item on campus.">
+    <title>Report an item · Campus Lost &amp; Found</title>
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/common.css">
+    <link rel="stylesheet" href="CSS/report.css">
+</head>
+
+<body class="report-page">
+
+    <header class="site-header" id="home">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Campus Lost and Found home">
+                <span class="brand-mark" aria-hidden="true"><img src="image/hero-image/logo.png" alt=""></span>
+                <span class="brand-copy"><strong>Campus</strong><strong>Lost &amp; Found</strong><small>Report · Search
+                        ·
+                        Reclaim</small></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="brows.html">Browse</a>
+                <a class="nav-link nav-current" href="report.html" aria-current="page">Report</a>
+                <a class="nav-link" href="my-item.html">My Items</a>
+                <a class="nav-link" href="login.html">Log in</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="container page report-content">
+        <div class="report-intro">
+            <p class="report-eyebrow">Campus Lost &amp; Found</p>
+            <h1 class="page-title">Report a lost or found item</h1>
+            <p class="page-subtitle">Share a few details and our team can help reunite items with their owners.</p>
+        </div>
+
+        <div class="report-layout">
+
+            <!-- Form card -->
+            <section class="card report-card" aria-labelledby="report-form-title">
+                <div class="report-card-header">
+                    <div>
+                        <h2 id="report-form-title">Tell us what happened</h2>
+                        <p>Start with the item and where it was last seen.</p>
+                    </div>
+                    <span class="report-step" aria-label="Step 1: Item details">01 <span>Details</span></span>
+                </div>
+                <form id="reportForm" method="post">
+
+                    <!-- Report type toggle -->
+                    <div class="field">
+                        <span class="label" id="typeLabel">Report type</span>
+                        <div class="segmented" role="group" aria-labelledby="typeLabel" id="typeToggle">
+                            <button type="button" class="segment is-active" data-type="lost" aria-pressed="true">I lost an item</button>
+                            <button type="button" class="segment" data-type="found" aria-pressed="false">I found an item</button>
+                        </div>
+                        <input type="hidden" id="reportType" name="type" value="lost">
+                    </div>
+
+                    <!-- Item name + Category -->
+                    <div class="form-row">
+                        <div class="field">
+                            <label class="label" for="itemName">Item name</label>
+                            <input class="input" type="text" id="itemName" name="itemName"
+                                placeholder="e.g. Black water bottle" required>
+                            <p class="error-msg" id="itemNameError" hidden></p>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="category">Category</label>
+                            <select class="input select" id="category" name="category" required>
+                                <option value="" selected disabled>Select category</option>
+                                <option value="bags">Bags</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="documents">Documents &amp; IDs</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="bottles">Bottles &amp; containers</option>
+                                <option value="keys">Keys</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <p class="error-msg" id="categoryError" hidden></p>
+                        </div>
+                    </div>
+
+                    <!-- Place + Date -->
+                    <div class="form-row">
+                        <div class="field">
+                            <label class="label" for="place">Place</label>
+                            <select class="input select" id="place" name="place" required>
+                                <option value="" selected disabled>Select place</option>
+                                <option value="library">Library</option>
+                                <option value="cafeteria">Cafeteria</option>
+                                <option value="classroom">Classroom</option>
+                                <option value="lab">Computer lab</option>
+                                <option value="gym">Gym</option>
+                                <option value="gate">Main gate</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <p class="error-msg" id="placeError" hidden></p>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="date">Date</label>
+                            <input class="input" type="date" id="date" name="date" required>
+                            <p class="error-msg" id="dateError" hidden></p>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="field">
+                        <label class="label" for="description">Description</label>
+                        <textarea class="input textarea" id="description" name="description" rows="4" required
+                            placeholder="Colour, brand, marks, contents"></textarea>
+                        <p class="error-msg" id="descriptionError" hidden></p>
+                    </div>
+
+                    <!-- Photo upload -->
+                    <div class="field">
+                        <label class="label" for="photo">Photo (optional)</label>
+                        <label class="dropzone" id="dropzone" for="photo">
+                            <span class="dropzone-title">Click to choose a photo</span>
+                            <span class="dropzone-hint">JPG or PNG</span>
+                            <img class="dropzone-preview" id="photoPreview" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Photo preview" hidden>
+                        </label>
+                        <input type="file" id="photo" name="photo" accept="image/png, image/jpeg" hidden>
+                        <p class="error-msg" id="photoError" hidden></p>
+                    </div>
+
+                    <p class="privacy-note">
+                        Your phone number never appears on public posts. Staff share contact details only after a claim
+                        is approved.
+                    </p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Submit report</button>
+                        <button type="button" class="btn btn-outline" id="cancelReportBtn">Cancel</button>
+                    </div>
+                    <p class="form-message" id="reportMessage" role="status" hidden></p>
+
+                </form>
+            </section>
+
+            <!-- Tips card -->
+            <aside class="tips report-tips" aria-labelledby="report-tips-title">
+                <span class="report-tips-icon" aria-hidden="true">✓</span>
+                <p class="report-tips-kicker">Quick guide</p>
+                <h2 id="report-tips-title">A few details go a long way</h2>
+                <p class="report-tips-copy">Help us recognize the item and match it to the right person.</p>
+                <ul class="report-tips-list">
+                    <li>Add a clear photo of the item.</li>
+                    <li>Name the exact place and the time you last saw it.</li>
+                    <li>Describe marks only the owner would know.</li>
+                    <li>Never post your phone number. Staff keep it private.</li>
+                </ul>
+            </aside>
+
+        </div>
+
+        <dialog class="cancel-dialog" id="cancelDialog" aria-labelledby="cancelDialogTitle">
+            <h2 id="cancelDialogTitle">Cancel this report?</h2>
+            <p>Your entered details will be lost if you leave this page.</p>
+            <div class="cancel-dialog-actions">
+                <button type="button" class="btn btn-outline" id="keepEditingBtn">Keep editing</button>
+                <button type="button" class="btn btn-primary" id="discardReportBtn">Discard report</button>
+            </div>
+        </dialog>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-brand">Campus Lost &amp; Found</p>
+                <p class="footer-tagline">Report | Search | Reclaim</p>
+            </div>
+            <p class="footer-credit">Team 5 · WEP Generation 2027</p>
+        </div>
+    </footer>
+
+</body>
+<script src="JS/report.js" defer></script>
+</html>
