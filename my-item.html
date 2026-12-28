@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Track your lost and found reports and claims.">
+    <title>My items · Campus Lost &amp; Found</title>
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/common.css">
+    <link rel="stylesheet" href="CSS/my-item.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header" id="home">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Campus Lost and Found home">
+                <span class="brand-mark" aria-hidden="true"><img src="image/hero-image/logo.png" alt=""></span>
+                <span class="brand-copy"><strong>Campus</strong><strong>Lost &amp; Found</strong><small>Report · Search
+                        ·
+                        Reclaim</small></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="brows.html">Browse</a>
+                <a class="nav-link" href="report.html">Report</a>
+                <a class="nav-link nav-current" href="my-item.html" aria-current="page">My Items</a>
+                <a class="nav-link" href="login.html">Log in</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- ===== MAIN ===== -->
+    <main class="container page">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">My items</h1>
+                <p class="page-subtitle">Track your reports and claims in one place.</p>
+            </div>
+            <a href="report.html" class="btn btn-primary btn-lg">Report an item</a>
+        </div>
+
+        <!-- Stat cards -->
+        <section class="stats" id="stats">
+            <div class="stat-card">
+                <p class="stat-number" id="statOpenLost">2</p>
+                <p class="stat-label">Open lost</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-number" id="statOpenFound">1</p>
+                <p class="stat-label">Open found</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-number" id="statPendingClaims">1</p>
+                <p class="stat-label">Pending claims</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-number" id="statClosed">3</p>
+                <p class="stat-label">Returned / closed</p>
+            </div>
+        </section>
+
+        <!-- Tabs: data-filter is "all", "lost", "found" or "claims" -->
+        <div class="tabs" id="tabs" role="group" aria-label="Filter my items">
+            <button type="button" class="tab is-active" data-filter="all" aria-pressed="true">All (<span id="countAll">4</span>)</button>
+            <button type="button" class="tab" data-filter="lost" aria-pressed="false">Lost (<span id="countLost">1</span>)</button>
+            <button type="button" class="tab" data-filter="found" aria-pressed="false">Found (<span id="countFound">1</span>)</button>
+            <button type="button" class="tab" data-filter="claims" aria-pressed="false">Claims (<span id="countClaims">2</span>)</button>
+        </div>
+
+        <!-- Item list. Each row has data-id, data-type (lost/found) and data-claim (true/false) for filtering -->
+        <section class="item-list" id="itemList">
+
+            <article class="item-row" data-id="1" data-type="found" data-claim="false">
+                <div class="item-photo">
+                    <img src="image/bottle.png" alt="Black water bottle">
+                </div>
+                <div class="item-info">
+                    <h2 class="item-name"><a href="item-detail.html?item=water-bottle">Water bottle</a></h2>
+                    <p class="item-meta">Library · Reported 2 hours ago</p>
+                </div>
+                <p class="item-note">No claims yet</p>
+                <span class="badge badge-found">Found</span>
+                <a href="item-detail.html?item=water-bottle" class="btn btn-outline">View details</a>
+            </article>
+
+            <article class="item-row" data-id="2" data-type="lost" data-claim="false">
+                <div class="item-photo">
+                    <img src="image/key.png" alt="Set of keys">
+                </div>
+                <div class="item-info">
+                    <h2 class="item-name"><a href="item-detail.html?item=lost-keys">Keys</a></h2>
+                    <p class="item-meta">Cafeteria · Reported yesterday</p>
+                </div>
+                <p class="item-note">1 possible match</p>
+                <span class="badge badge-lost">Lost</span>
+                <a href="item-detail.html?item=lost-keys" class="btn btn-outline">View details</a>
+            </article>
+
+            <article class="item-row" data-id="3" data-type="claim" data-claim="true">
+                <div class="item-photo">
+                    <img src="image/usb.png" alt="Black USB drive">
+                </div>
+                <div class="item-info">
+                    <h2 class="item-name"><a href="item-detail.html?item=usb-drive">USB drive</a></h2>
+                    <p class="item-meta">Lab 3 · Reported 2 days ago</p>
+                </div>
+                <p class="item-note">1 claim in review</p>
+                <span class="badge badge-pending">Pending</span>
+                <a href="item-detail.html?item=usb-drive" class="btn btn-outline">View details</a>
+            </article>
+
+            <article class="item-row" data-id="4" data-type="claim" data-claim="true">
+                <div class="item-photo">
+                    <img src="image/book.png" alt="Black spiral notebook">
+                </div>
+                <div class="item-info">
+                    <h2 class="item-name"><a href="item-detail.html?item=notebook">Notebook</a></h2>
+                    <p class="item-meta">Classroom B2 · Reported 3 days ago</p>
+                </div>
+                <p class="item-note">Returned to owner</p>
+                <span class="badge badge-claimed">Claimed</span>
+                <a href="item-detail.html?item=notebook" class="btn btn-outline">View details</a>
+            </article>
+
+        </section>
+
+        <!-- Shown by JS when a tab has no items -->
+        <p class="empty-state" id="emptyState" hidden>Nothing here yet.</p>
+
+        <!-- Help note -->
+        <p class="info-note">
+            Need to change a report? Open it and choose Edit. Staff review every claim before they share any contact
+            details.
+        </p>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-brand">Campus Lost &amp; Found</p>
+                <p class="footer-tagline">Report | Search | Reclaim</p>
+            </div>
+            <p class="footer-credit">Team 5 · WEP Generation 2027</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
