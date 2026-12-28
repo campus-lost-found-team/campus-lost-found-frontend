@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Browse lost and found reports around campus.">
+    <title>Browse Reports | Campus Lost &amp; Found</title>
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="CSS/common.css">
+    <link rel="stylesheet" href="CSS/brows.css">
+</head>
+
+<body class="browse-page">
+    <header class="site-header" id="home">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Campus Lost and Found home">
+                <span class="brand-mark" aria-hidden="true"><img src="image/hero-image/logo.png" alt=""></span>
+                <span class="brand-copy"><strong>Campus</strong><strong>Lost &amp; Found</strong><small>Report · Search
+                        ·
+                        Reclaim</small></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link nav-current" href="brows.html" aria-current="page">Browse</a>
+                <a class="nav-link" href="report.html">Report</a>
+                <a class="nav-link" href="my-item.html">My Items</a>
+                <a class="nav-link" href="login.html">Log in</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+        <section class="browse-hero" id="browse" aria-labelledby="browse-title">
+            <div class="browse-hero-inner">
+                <div>
+                    <h1 id="browse-title">Browse reports</h1>
+                    <p>Find lost or found items around campus.</p>
+                </div>
+                <a class="browse-report-button" href="report.html">
+                    <span aria-hidden="true">+</span>
+                    Report an item
+                </a>
+            </div>
+        </section>
+
+        <section class="browse-content" aria-label="Search reports">
+            <div class="browse-content-inner">
+                <form class="browse-filters" role="search" action="brows.html" method="get">
+                    <div class="browse-filter-row browse-filter-row-top">
+                        <label class="browse-search">
+                            <span class="visually-hidden">Search reports</span>
+                            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                                <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8" />
+                                <path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <input id="report-search" type="search" name="q" placeholder="Search reports"
+                                autocomplete="off">
+                        </label>
+
+                        <div class="report-type-tabs" role="group" aria-label="Report type">
+                            <button class="report-type-tab is-selected" type="button" data-report-type="all"
+                                aria-pressed="true">All</button>
+                            <button class="report-type-tab" type="button" data-report-type="lost"
+                                aria-pressed="false">Lost</button>
+                            <button class="report-type-tab" type="button" data-report-type="found"
+                                aria-pressed="false">Found</button>
+                        </div>
+                    </div>
+
+                    <div class="browse-filter-row browse-filter-row-bottom">
+                        <label class="browse-select">
+                            <span class="visually-hidden">Filter by category</span>
+                            <select id="report-category" name="category">
+                                <option value="">All categories</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="keys">Keys</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </label>
+                        <label class="browse-select">
+                            <span class="visually-hidden">Filter by location</span>
+                            <select id="report-location" name="location">
+                                <option value="">All locations</option>
+                                <option value="FINAN">HR/FINAN & STRATION</option>
+                                <option value="EDUCATION ">EDUCATION & SELECTION</option>
+                                <option value="CANTEN">CANTEN</option>
+                                <option value="store room">STORE ROOM 01</option>
+                                <option value="male WC">MALE TOIET</option>
+                                <option value="healthy room">HEALTHY ROOM</option>
+                                <option value="B05">STUDENT CLUB & STORE ROOM 02</option>
+                                <option value="famle WC">FEMALE TOILET</option>
+                                <option value="gaden">GADEN</option>
+                                <option value="traner">TRANING & ERO</option>
+                                <option value="guest room">GUEST ROOM</option>
+                                <option value="koh ke ">KOH KE MEETING ROOM</option>
+                                <option value="gender WC">GENDER TOILET</option>
+                                <option value="female WC">FEMALE TOILET</option>
+                                <option value="male WC">MALE TOILET</option>
+                                <option value="break room">BREAK ROOM </option>
+                                <option value="B12">B12 CLASSROOM</option>
+                                <option value="B13">B13 CLASSROOM</option>
+                                <option value="stroe room12">STORE ROOM 12</option>
+                                <option value="Library">LIBRARY</option>
+                                <option value="bunteay samre">BUNTEAY SAMRE METTING ROOM</option>
+                                <option value="A21">A21 CLASSROOM</option>
+                                <option value="A22">A22 CLASSROOM</option>
+                                <option value="system network">SYSTEM NETWORK & ADMINSTRATION</option>
+                                <option value="B22">B22 CLASSROOM</option>
+                                <option value="B23">B23 CLASSROOM</option>
+                                <option value="store room 01">STORE ROOM 01</option>
+                                <option value="B31">B31 CLASSROOM</option>
+                                <option value="B31">B32 MEETING ROOM</option>
+                                <option value="top floor">TOP FLOOR</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </label>
+                        <label class="browse-select">
+                            <span class="visually-hidden">Filter by status</span>
+                            <select id="report-status" name="status">
+                                <option value="">All statuses</option>
+                                <option value="open">Open</option>
+                                <option value="claimed">Claimed</option>
+                                <option value="returned">Returned</option>
+                            </select>
+                        </label>
+                        <button class="browse-clear-button" id="clear-filters" type="button">Clear</button>
+                    </div>
+                </form>
+
+                <p class="report-count" aria-live="polite">Showing <span id="report-count">2</span> reports</p>
+                <div class="report-results" id="report-results" aria-live="polite">
+                    <a class="browse-item-card browse-item-link" href="item-detail.html?item=house-keys"
+                        aria-label="View House Keys details">
+                        <img class="item-showcase-image" src="image/key.png" alt="Set of house keys">
+                        <div class="item-showcase-content">
+                            <div class="item-showcase-badges">
+                                <span class="status status-found">Found</span>
+                                <span class="item-showcase-sample">Sample</span>
+                            </div>
+                            <h2>House Keys</h2>
+                            <p class="item-showcase-category">Keys</p>
+                            <p class="item-showcase-meta"><span aria-hidden="true">📍</span> Bus Stop</p>
+                            <p class="item-showcase-meta"><span aria-hidden="true">🗓️</span> 17 Dec 2026</p>
+                            <p class="item-showcase-description">Set of house keys found near the bus stop.</p>
+                            <span class="item-showcase-action">View Details</span>
+                        </div>
+                    </a>
+                    <a class="item-showcase-card browse-item-link" href="item-detail.html?item=wallet"
+                        aria-label="View Wallet details">
+                        <img class="item-showcase-image wallet-image" src="image/wallet.png" alt="Black leather wallet">
+                        <div class="item-showcase-content">
+                            <div class="item-showcase-badges">
+                                <span class="status status-found">Found</span>
+                                <span class="item-showcase-returned">Returned</span>
+                                <span class="item-showcase-sample">Sample</span>
+                            </div>
+                            <h2>Wallet</h2>
+                            <p class="item-showcase-category">Personal Belongings</p>
+                            <p class="item-showcase-meta"><span aria-hidden="true">📍</span> Main Gate</p>
+                            <p class="item-showcase-meta"><span aria-hidden="true">🗓️</span> 8 Dec 2026</p>
+                            <p class="item-showcase-description">Brown leather wallet. Returned to its owner.</p>
+                            <span class="item-showcase-action">View Details</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong>Campus Lost &amp; Found</strong>
+                <p><a href="report.html">Report</a> | <a href="brows.html">Search</a> | <a
+                        href="my-item.html">Reclaim</a></p>
+            </div>
+            <span class="footer-credit">Team 5 · WEP Generation 2027</span>
+        </div>
+    </footer>
+</body>
+<script src="JS/brows.js" defer></script>
+
+</html>
