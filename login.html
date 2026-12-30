@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Log in to Campus Lost &amp; Found.">
+    <title>Log in · Campus Lost &amp; Found</title>
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/common.css">
+    <link rel="stylesheet" href="CSS/login.css">
+</head>
+
+<body class="login-page">
+
+    <header class="site-header" id="home">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Campus Lost and Found home">
+                <span class="brand-mark" aria-hidden="true"><img src="image/hero-image/logo.png" alt=""></span>
+                <span class="brand-copy"><strong>Campus</strong><strong>Lost &amp; Found</strong><small>Report · Search
+                        ·
+                        Reclaim</small></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="brows.html">Browse</a>
+                <a class="nav-link" href="report.html">Report</a>
+                <a class="nav-link" href="my-item.html">My Items</a>
+                <a class="nav-link nav-current" href="login.html" aria-current="page">Log in</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="container page login-layout">
+
+        <!-- Left: welcome panel -->
+        <section class="welcome-panel">
+            <h1 class="welcome-title">Find What You <span class="welcome-highlight">Lost.</span></h1>
+            <p class="welcome-text">Lost something on campus? Search found items and reclaim yours safely.</p>
+
+            <div class="hero-actions">
+                <a class="button button-primary" href="report.html">Report Lost Item</a>
+                <a class="button button-secondary" href="brows.html">Search Items</a>
+            </div>
+
+            <p class="welcome-text">PNC - Together, we make our campus a better place.</p>
+        </section>
+
+        <!-- Right: login form -->
+        <section class="card login-card">
+            <h2 class="login-title">Log in</h2>
+            <p class="login-subtitle">Welcome back. Use your campus account.</p>
+
+            <form id="loginForm" method="post">
+
+                <!-- Role toggle -->
+                <div class="field">
+                    <span class="label" id="roleLabel">I am a</span>
+                    <div class="segmented login-role-toggle" role="group" aria-labelledby="roleLabel" id="roleToggle">
+                        <button type="button" class="segment is-active" data-role="student" aria-pressed="true">Student</button>
+                        <button type="button" class="segment" data-role="staff" aria-pressed="false">Staff</button>
+                        <button type="button" class="segment" data-role="admin" aria-pressed="false">Admin</button>
+                    </div>
+                    <input type="hidden" id="role" name="role" value="student">
+                </div>
+
+                <div class="field">
+                    <label class="label" for="identifier" id="identifierLabel">Email or student ID</label>
+                    <input class="input" type="text" id="identifier" name="identifier" placeholder="name@campus.edu"
+                        autocomplete="username" required>
+                    <p class="error-msg" id="identifierError" hidden></p>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="password">Password</label>
+                    <div class="password-wrap">
+                        <input class="input" type="password" id="password" name="password" placeholder="Password"
+                            autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">Show</button>
+                    </div>
+                    <p class="error-msg" id="passwordError" hidden></p>
+                </div>
+
+                <div class="login-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <span class="login-help">Forgot password? Contact your campus administrator.</span>
+                </div>
+
+                <p class="error-msg form-error" id="formError" role="alert" hidden></p>
+
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log in</button>
+
+                <div class="divider"><span>or</span></div>
+
+                <p class="login-help">Account registration is not available in this demo.</p>
+
+                <p class="login-footnote" id="staffNote">Staff accounts are created by the campus admin.</p>
+                <p class="login-footnote admin-demo-note" id="adminDemoNote" hidden>
+                    Demo admin: admin@school.edu / admin123.
+                    <button class="link-strong" type="button" id="useAdminDemo">Use demo account</button>
+                    <br>Demo only: this client-side sign-in is not secure.
+                </p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-brand">Campus Lost &amp; Found</p>
+                <p class="footer-tagline">Report | Search | Reclaim</p>
+            </div>
+            <p class="footer-credit">Team 5 · WEP Generation 2027</p>
+        </div>
+    </footer>
+
+    <script src="Js/auth.js" defer></script>
+</body>
+
+</html>
