@@ -15,7 +15,6 @@
         rel="stylesheet">
     <link rel="stylesheet" href="CSS/common.css">
     <link rel="stylesheet" href="CSS/item-detail.css">
-    <script src="Js/item-detail.js" defer></script>
 </head>
 
 <body class="detail-page">
@@ -43,29 +42,37 @@
 
             <article class="detail-layout" aria-labelledby="item-title">
                 <div class="detail-image">
-                    <img id="item-image" src="image/key.png" alt="Set of house keys">
+                    <img id="item-image" src="image/hero-image/logo.png" alt="">
                 </div>
 
                 <div class="detail-copy">
                     <div class="detail-labels">
-                        <span class="status status-found" id="item-status">Found</span>
-                        <span class="detail-sample-label" id="item-note">Sample data</span>
+                        <span class="status status-found" id="item-status"></span>
+                        <span class="detail-sample-label" id="item-note"></span>
                     </div>
-                    <h1 id="item-title">House Keys</h1>
-                    <p class="detail-description" id="item-description">Three keys on a green ring with a small bell.</p>
+                    <h1 id="item-title">Loading...</h1>
+                    <p class="detail-description" id="item-description"></p>
 
                     <dl class="detail-facts">
-                        <div><dt>Status</dt><dd id="item-status-detail">Found</dd></div>
-                        <div><dt>Category</dt><dd id="item-category">Keys</dd></div>
-                        <div><dt>Location</dt><dd id="item-location">Bus Stop</dd></div>
-                        <div><dt>Date</dt><dd id="item-date">17 Dec 2026</dd></div>
-                        <div><dt>Reported</dt><dd id="item-reported">17 Dec 2026</dd></div>
+                        <div><dt>Status</dt><dd id="item-status-detail"></dd></div>
+                        <div><dt>Category</dt><dd id="item-category"></dd></div>
+                        <div><dt>Location</dt><dd id="item-location"></dd></div>
+                        <div><dt>Date</dt><dd id="item-date"></dd></div>
+                        <div><dt>Reported</dt><dd id="item-reported"></dd></div>
                     </dl>
 
                     <div class="detail-actions">
-                        <a class="button button-primary" href="login.html">Submit Claim Request</a>
+                        <button class="button button-primary" type="button" id="claimBtn" hidden>Submit Claim Request</button>
+            <button class="button button-primary" type="button" id="returnBtn" hidden>Mark as returned</button>
+            <button class="button button-secondary" type="button" id="deleteBtn" hidden>Delete report</button>
                         <a class="button button-secondary" href="brows.html">Back to Browse</a>
-                    </div>
+          </div>
+          <form id="claimForm" hidden>
+            <label class="label" for="claimMessage">Describe something only the owner would know</label>
+            <textarea class="input" id="claimMessage" rows="3" minlength="5" maxlength="1000" required></textarea>
+            <button class="button button-primary" type="submit">Send claim</button>
+          </form>
+          <p id="claimStatus" role="status" hidden></p>
                 </div>
             </article>
         </div>
@@ -80,6 +87,8 @@
             <span class="footer-credit">Team 5 · WEP Generation 2027</span>
         </div>
     </footer>
+<script src="Js/api.js"></script>
+<script src="Js/item-detail.js"></script>
 </body>
 
 </html>

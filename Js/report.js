@@ -2,12 +2,7 @@
 (() => {
     "use strict";
 
-    // Use these same keys on your Browse, My Items and Login pages
-    const ITEMS_KEY = "lostFoundItems";
-    const USER_KEY = "lostFoundCurrentUser";
-
     const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
-    const MAX_IMAGE_SIDE = 800;            // px, keeps localStorage small
 
     const $ = (id) => document.getElementById(id);
 
@@ -24,8 +19,7 @@
     const dropTitle = dropzone.querySelector(".dropzone-title");
     const defaultDropTitle = dropTitle.textContent;
 
-    let photoData = "";
-    let photoJob = 0; // ignores an older photo that finishes loading late
+    let photoFile = null;
 
     /* ---------- Date: no future dates ---------- */
     const today = () => {
@@ -88,64 +82,30 @@
 
     /* ---------- Photo ---------- */
     function clearPhoto() {
-        photoJob++;
-        photoData = "";
+        photoFile = null;
+        if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
         photoInput.value = "";
         preview.hidden = true;
         preview.removeAttribute("src");
         dropTitle.textContent = defaultDropTitle;
-        submitBtn.disabled = false;
     }
 
-    function resizeImage(file) {
-        return new Promise((resolve, reject) => {
-            const url = URL.createObjectURL(file);
-            const img = new Image();
-            img.onload = () => {
-                const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.width, img.height));
-                const canvas = document.createElement("canvas");
-                canvas.width = Math.round(img.width * scale);
-                canvas.height = Math.round(img.height * scale);
-                const ctx = canvas.getContext("2d");
-                ctx.fillStyle = "#fff"; // transparent PNGs become white, not black
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                URL.revokeObjectURL(url);
-                resolve(canvas.toDataURL("image/jpeg", 0.8));
-            };
-            img.onerror = () => {
-                URL.revokeObjectURL(url);
-                reject(new Error("Unreadable image"));
-            };
-            img.src = url;
-        });
-    }
-
-    async function handlePhoto(file) {
+    function handlePhoto(file) {
         clearPhoto();
         showError("photo", "");
         if (!file) return;
 
-        if (!["image/jpeg", "image/png"].includes(file.type)) {
-            return showError("photo", "Choose a JPG or PNG image.");
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            return showError("photo", "Choose a JPG, PNG or WebP image.");
         }
         if (file.size > MAX_FILE_SIZE) {
             return showError("photo", "The photo must be smaller than 5 MB.");
         }
 
-        const job = photoJob;
-        submitBtn.disabled = true;
-        try {
-            const data = await resizeImage(file);
-            if (job !== photoJob) return;
-            photoData = data;
-            preview.src = data;
-            preview.hidden = false;
-            dropTitle.textContent = "Click to change the photo";
-        } catch {
-            if (job === photoJob) showError("photo", "This image could not be read. Try another one.");
-        }
-        if (job === photoJob) submitBtn.disabled = false;
+        photoFile = file;
+        preview.src = URL.createObjectURL(file);
+        preview.hidden = false;
+        dropTitle.textContent = "Click to change the photo";
     }
 
     photoInput.addEventListener("change", () => handlePhoto(photoInput.files[0]));
@@ -168,22 +128,13 @@
         }
     });
 
-    /* ---------- Storage ---------- */
-    function readJSON(key, fallback) {
-        try {
-            return JSON.parse(localStorage.getItem(key)) ?? fallback;
-        } catch {
-            return fallback;
-        }
-    }
-
     /* ---------- Submit ---------- */
-    function showMessage(text, linkToItems = false) {
+    function showMessage(text, linkToItems = "") {
         message.textContent = text;
         if (linkToItems) {
             const link = document.createElement("a");
-            link.href = "my-item.html";
-            link.textContent = " View My Items";
+            link.href = linkToItems;
+            link.textContent = " View report";
             message.append(link);
         }
         message.hidden = false;
@@ -191,7 +142,7 @@
 
     form.noValidate = true; // show our own error messages
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
         e.preventDefault();
         message.hidden = true;
 
@@ -200,35 +151,29 @@
         const firstInvalid = results.find((r) => !r.ok);
         if (firstInvalid) return $(firstInvalid.id).focus();
 
-        const user = readJSON(USER_KEY, null);
-        const item = {
-            id: `item-${Date.now()}`,
-            type: reportType.value,
-            itemName: $("itemName").value.trim(),
-            category: $("category").value,
-            place: $("place").value,
-            date: dateInput.value,
-            description: $("description").value.trim(),
-            photo: photoData,
-            status: "open",
-            reportedBy: user?.email ?? "guest",
-            createdAt: new Date().toISOString()
-        };
+        if (!Api.user()) return Api.goToLogin();
 
-        const stored = readJSON(ITEMS_KEY, []);
-        const items = Array.isArray(stored) ? stored : [];
+        const body = new FormData();
+        body.append("type", reportType.value);
+        body.append("title", $("itemName").value.trim());
+        body.append("category", $("category").value);
+        body.append("location", $("place").value);
+        body.append("date_event", dateInput.value);
+        body.append("description", $("description").value.trim());
+        if (photoFile) body.append("image", photoFile);
 
+        submitBtn.disabled = true;
         try {
-            localStorage.setItem(ITEMS_KEY, JSON.stringify([item, ...items]));
-        } catch {
-            return showMessage("Could not save. Storage may be full, so try a smaller photo or none.");
+            const { item } = await Api.request("/api/items", { method: "POST", body });
+            form.reset();
+            clearPhoto();
+            setType("lost");
+            showError("photo", "");
+            showMessage(`Your ${item.type} item report was saved.`, Api.link(item));
+        } catch (err) {
+            showMessage(err.message);
         }
-
-        form.reset();
-        clearPhoto();
-        setType("lost");
-        showError("photo", "");
-        showMessage(`Your ${item.type} item report was saved.`, true);
+        submitBtn.disabled = false;
     });
 
     /* ---------- Cancel confirmation ---------- */
@@ -238,5 +183,7 @@
         window.location.href = "index.html";
     });
 
+    Api.fill($("place"), Api.PLACES);
+    Api.fillCategories($("category")).catch((err) => showMessage(err.message));
     setType(reportType.value);
 })();
