@@ -78,14 +78,7 @@
                         <div class="field">
                             <label class="label" for="category">Category</label>
                             <select class="input select" id="category" name="category" required>
-                                <option value="" selected disabled>Select category</option>
-                                <option value="bags">Bags</option>
-                                <option value="electronics">Electronics</option>
-                                <option value="documents">Documents &amp; IDs</option>
-                                <option value="clothing">Clothing</option>
-                                <option value="bottles">Bottles &amp; containers</option>
-                                <option value="keys">Keys</option>
-                                <option value="other">Other</option>
+                  <option value="" selected disabled>Select category</option>
                             </select>
                             <p class="error-msg" id="categoryError" hidden></p>
                         </div>
@@ -96,14 +89,7 @@
                         <div class="field">
                             <label class="label" for="place">Place</label>
                             <select class="input select" id="place" name="place" required>
-                                <option value="" selected disabled>Select place</option>
-                                <option value="library">Library</option>
-                                <option value="cafeteria">Cafeteria</option>
-                                <option value="classroom">Classroom</option>
-                                <option value="lab">Computer lab</option>
-                                <option value="gym">Gym</option>
-                                <option value="gate">Main gate</option>
-                                <option value="other">Other</option>
+                  <option value="" selected disabled>Select place</option>
                             </select>
                             <p class="error-msg" id="placeError" hidden></p>
                         </div>
@@ -127,10 +113,10 @@
                         <label class="label" for="photo">Photo (optional)</label>
                         <label class="dropzone" id="dropzone" for="photo">
                             <span class="dropzone-title">Click to choose a photo</span>
-                            <span class="dropzone-hint">JPG or PNG</span>
+                            <span class="dropzone-hint">JPG, PNG or WebP, up to 5 MB</span>
                             <img class="dropzone-preview" id="photoPreview" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Photo preview" hidden>
                         </label>
-                        <input type="file" id="photo" name="photo" accept="image/png, image/jpeg" hidden>
+                        <input type="file" id="photo" name="photo" accept="image/png, image/jpeg, image/webp" hidden>
                         <p class="error-msg" id="photoError" hidden></p>
                     </div>
 
@@ -185,6 +171,7 @@
         </div>
     </footer>
 
+<script src="Js/api.js"></script>
+<script src="Js/report.js"></script>
 </body>
-<script src="JS/report.js" defer></script>
 </html>
