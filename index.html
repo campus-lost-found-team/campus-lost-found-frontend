@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/common.css">
   <link rel="stylesheet" href="CSS/index.css">
+  <link rel="stylesheet" href="CSS/brows.css">
 </head>
 
 <body>
@@ -49,20 +50,7 @@
 
         <aside class="latest-found" aria-labelledby="found-title">
           <h2 id="found-title">Latest found items</h2>
-          <ul class="found-list">
-            <li class="found-row">
-              <div><strong>Water bottle</strong><span>Library · 2 hours ago</span></div>
-              <span class="status status-found">Found</span>
-            </li>
-            <li class="found-row">
-              <div><strong>Keys</strong><span>Cafeteria · Yesterday</span></div>
-              <span class="status status-lost">Lost</span>
-            </li>
-            <li class="found-row">
-              <div><strong>USB drive</strong><span>Lab 3 · 2 days ago</span></div>
-              <span class="status status-pending">Pending</span>
-            </li>
-          </ul>
+          <ul class="found-list" id="latestFound"></ul>
         </aside>
       </div>
     </section>
@@ -99,86 +87,7 @@
           <h2 id="items-title">Latest items</h2>
           <p>Newest posts still waiting for a match.</p>
         </div>
-        <div class="items-grid">
-          <a class="item-card product-card-link" href="item-detail.html?item=water-bottle" aria-label="View Water bottle details" aria-describedby="water-bottle-info">
-            <div class="item-photo photo-blue">
-              <img src="image/bottle.png" alt="Black water bottle">
-            </div>
-            <div class="item-info">
-              <div>
-                <h3>Water bottle</h3>
-                <p>Library · 2 hours ago</p>
-              </div>
-              <span class="status status-found">Found</span>
-            </div>
-            <p class="item-hover-info" id="water-bottle-info">Black water bottle reported found at the Library. Open the full item report for its category, date, and other listed details.</p>
-          </a>
-          <a class="item-card product-card-link" href="item-detail.html?item=house-keys" aria-label="View House Keys details" aria-describedby="house-keys-info">
-            <div class="item-photo photo-lavender">
-              <img src="image/key.png" alt="Set of house keys">
-            </div>
-            <div class="item-info">
-              <div>
-                <h3>House Keys</h3>
-                <p>Bus Stop · Found 17 Dec 2026</p>
-              </div>
-              <span class="status status-found">Found</span>
-            </div>
-            <p class="item-hover-info" id="house-keys-info">Three keys attached to a green ring with a small bell. Found near the Bus Stop on 17 Dec 2026.</p>
-          </a>
-          <a class="item-card product-card-link" href="item-detail.html?item=usb-drive" aria-label="View USB drive details" aria-describedby="usb-drive-info">
-            <div class="item-photo photo-blue">
-              <img src="image/usb.png" alt="Black USB drive">
-            </div>
-            <div class="item-info">
-              <div>
-                <h3>USB drive</h3>
-                <p>Lab 3 · 2 days ago</p>
-              </div>
-              <span class="status status-pending">Pending</span>
-            </div>
-            <p class="item-hover-info" id="usb-drive-info">Black USB drive reported in Lab 3. Its status is Pending while the claim is reviewed.</p>
-          </a>
-          <a class="item-card product-card-link" href="item-detail.html?item=notebook" aria-label="View Notebook details" aria-describedby="notebook-info">
-            <div class="item-photo photo-lavender">
-              <img src="image/book.png" alt="Black spiral notebook">
-            </div>
-            <div class="item-info">
-              <div>
-                <h3>Notebook</h3>
-                <p>Classroom B2 · 3 days ago</p>
-              </div>
-              <span class="status status-claimed">Claimed</span>
-            </div>
-            <p class="item-hover-info" id="notebook-info">Black spiral notebook reported from Classroom B2. The report is currently marked Claimed.</p>
-          </a>
-          <a class="item-card product-card-link" href="item-detail.html?item=backpack" aria-label="View Backpack details" aria-describedby="backpack-info">
-            <div class="item-photo photo-blue">
-              <img src="image/bag.png" alt="Black backpack">
-            </div>
-            <div class="item-info">
-              <div>
-                <h3>Backpack</h3>
-                <p>Student Center · 4 days ago</p>
-              </div>
-              <span class="status status-found">Found</span>
-            </div>
-            <p class="item-hover-info" id="backpack-info">Black backpack reported found at the Student Center. Open the full report to see its complete item details.</p>
-          </a>
-          <a class="item-card product-card-link" href="item-detail.html?item=clothing" aria-label="View Clothing details" aria-describedby="clothing-info">
-            <div class="item-photo photo-lavender">
-              <img src="image/cloths.png" alt="Row of colorful shirts">
-            </div>
-            <div class="item-info">
-              <div>
-                <h3>Clothing</h3>
-                <p>Sports Hall · 5 days ago</p>
-              </div>
-              <span class="status status-pending">Pending</span>
-            </div>
-            <p class="item-hover-info" id="clothing-info">Several colorful shirts were reported at the Sports Hall. The report is pending review.</p>
-          </a>
-        </div>
+        <div class="items-grid" id="latestItems"></div>
       </div>
     </section>
 
@@ -188,24 +97,7 @@
           <h2 id="featured-item-title">Recently returned</h2>
           <p>Items reunited with their owners.</p>
         </div>
-        <div class="featured-item-grid">
-          <a class="item-showcase-card browse-item-link" href="item-detail.html?item=wallet" aria-label="View Wallet details">
-            <img class="item-showcase-image wallet-image" src="./image/wallet.png" alt="Black leather wallet">
-            <div class="item-showcase-content">
-              <div class="item-showcase-badges">
-                <span class="status status-found">Found</span>
-                <span class="item-showcase-returned">Returned</span>
-                <span class="item-showcase-sample">Sample</span>
-              </div>
-              <h2>Wallet</h2>
-              <p class="item-showcase-category">Personal Belongings</p>
-              <p class="item-showcase-meta"><span aria-hidden="true">📍</span> Main Gate</p>
-              <p class="item-showcase-meta"><span aria-hidden="true">🗓️</span> 8 Dec 2026</p>
-              <p class="item-showcase-description">Brown leather wallet. Returned to its owner.</p>
-              <span class="item-showcase-action">View Details</span>
-            </div>
-          </a>
-        </div>
+        <div class="featured-item-grid" id="returnedItems"></div>
       </div>
     </section>
 
@@ -224,11 +116,12 @@
     <div class="footer-inner">
       <div>
         <strong>Campus Lost &amp; Found</strong>
-        <p><a href="report.html">Report</a> | <a href="browse.html">Search</a> | <a href="my-item.html">Reclaim</a></p>
+        <p><a href="report.html">Report</a> | <a href="brows.html">Search</a> | <a href="my-item.html">Reclaim</a></p>
       </div>
       <span class="footer-credit">Team 5 · WEP Generation 2027</span>
     </div>
   </footer>
-  <script src="./Js/index.js"></script>
+<script src="Js/api.js"></script>
+<script src="Js/index.js"></script>
 </body>
 </html>
