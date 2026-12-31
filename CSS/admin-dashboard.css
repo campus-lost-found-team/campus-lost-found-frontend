@@ -845,3 +845,5 @@ h1 {
         transition: none;
     }
 }
+/* icons inside the coloured report tiles */
+.tile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

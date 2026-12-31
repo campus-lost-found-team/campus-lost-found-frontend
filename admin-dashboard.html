@@ -15,7 +15,8 @@
         rel="stylesheet">
     <link rel="stylesheet" href="CSS/common.css">
     <link rel="stylesheet" href="CSS/admin-dashboard.css">
-    <script src="Js/admin-dashboard.js" defer></script>
+    <script src="Js/api.js" defer></script>
+  <script src="Js/admin-dashboard.js" defer></script>
 </head>
 
 <body>
@@ -46,7 +47,7 @@
                     <span class="icon" data-icon="list"></span>All reports
                     <span class="nav-badge" id="nav-reports-badge" hidden></span>
                 </a>
-                <a class="nav-link" href="my-item.html">
+                <a class="nav-link" href="my-item.html?tab=claims">
                     <span class="icon" data-icon="claim"></span>Claims
                     <span class="nav-badge" id="nav-claims-badge" hidden></span>
                 </a>
@@ -126,7 +127,7 @@
                                 <p class="attention-title" id="claims-title">...</p>
                                 <p class="attention-sub" id="claims-sub"></p>
                             </div>
-                            <a class="btn btn-outline" id="claims-btn" href="my-item.html" hidden>View claims</a>
+                            <a class="btn btn-outline" id="claims-btn" href="my-item.html?tab=claims" hidden>View claims</a>
                         </div>
 
                         <div class="attention" id="card-reports">

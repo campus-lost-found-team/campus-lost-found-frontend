@@ -1,7 +1,7 @@
 /* =====================================================================
    admin-dashboard.js : Admin dashboard
    What it does:
-     1) Gets the dashboard data (fake data now, real API later)
+     1) Gets the dashboard data from the API
      2) Draws the numbers, the "needs attention" cards and the two lists
      3) Refreshes by itself every 30 seconds
      4) Opens and closes the menu on phones, and logs out
@@ -12,8 +12,6 @@
 
   /* ================== 1. SETTINGS: edit only here ================== */
   const SETTINGS = {
-    useMock: true,               // true = fake data, false = real API (when the backend is ready)
-    apiBase: (typeof API_BASE !== 'undefined') ? API_BASE : 'http://localhost:3000',
     refreshSeconds: 30,          // ask for new data every 30 seconds
     newestCount: 5,              // how many reports in "Newest reports"
     activityCount: 5,            // how many rows in "Recent activity"
@@ -25,7 +23,7 @@
   if (window.ADMIN_CONFIG) Object.assign(SETTINGS, window.ADMIN_CONFIG);
 
 
-  /* ================== 2. FAKE DATA (used while useMock = true) ==================
+  /* ================== 2. DATA SHAPE  ================== 
      The backend must send the same shape. GET /api/admin/dashboard  (admin only)
      {
        stats: { total, lost, found, returned, users },
@@ -39,110 +37,14 @@
      type = 'lost' | 'found'      status = 'open' | 'pending' | 'claimed' | 'returned'
      kind = 'claim' | 'telegram' | 'report' | 'returned'
   ================================================================================ */
-  function minutesAgo(n) {
-    return new Date(Date.now() - n * 60 * 1000).toISOString();
-  }
-
-  // [type, title, location, status, minutes ago]   (7 lost, 9 found, 1 returned)
-  const MOCK_REPORTS = [
-    ['lost',  'Black backpack',   'Library',        'open',      10],
-    ['found', 'Water bottle',     'Cafeteria',      'open',      120],
-    ['lost',  'USB drive',        'Lab 3',          'pending',   1560],
-    ['found', 'Student ID card',  'Main gate',      'open',      1700],
-    ['lost',  'Math textbook',    'Room A101',      'open',      2900],
-    ['found', 'Set of keys',      'Main gate',      'returned',  3200],
-    ['found', 'Grey hoodie',      'Gym',            'open',      4300],
-    ['lost',  'Brown wallet',     'Computer lab',   'open',      5800],
-    ['found', 'Wireless earbuds', 'Library',        'open',      7200],
-    ['lost',  'Umbrella',         'Room B203',      'open',      8600],
-    ['found', 'Phone charger',    'Room A102',      'open',      10100],
-    ['lost',  'Notebook',         'Cafeteria',      'open',      11500],
-    ['found', 'Glasses case',     'Library',        'open',      14400],
-    ['lost',  'Water flask',      'Gym',            'open',      17000],
-    ['found', 'Calculator',       'Lab 2',          'open',      20000],
-    ['found', 'Pen set',          'Room B201',      'open',      28800]
-  ];
-
-  const MOCK_CLAIMS_PENDING = 1;
-
-  // [kind, title, detail, minutes ago]
-  const MOCK_ACTIVITY = [
-    ['claim',    'Claim sent',          'for USB drive',            8],
-    ['telegram', 'Telegram alert sent', 'for Black backpack',       10],
-    ['report',   'New report',          'Water bottle (found)',     120],
-    ['telegram', 'Telegram alert sent', 'for Water bottle',         120],
-    ['returned', 'Admin Office',        'marked Set of keys as returned', 3000]
-  ];
-
-  function buildMockData() {
-    const reports = MOCK_REPORTS.map(function (r, i) {
-      return { id: i + 1, type: r[0], title: r[1], location: r[2], status: r[3], created_at: minutesAgo(r[4]) };
-    });
-    const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
-
-    return {
-      stats: {
-        total: reports.length,
-        lost: reports.filter(function (r) { return r.type === 'lost'; }).length,
-        found: reports.filter(function (r) { return r.type === 'found'; }).length,
-        returned: reports.filter(function (r) { return r.status === 'returned'; }).length,
-        users: 4
-      },
-      pendingClaims: MOCK_CLAIMS_PENDING,
-      newToday: reports.filter(function (r) { return new Date(r.created_at).getTime() > dayAgo; }).length,
-      unreadNotifications: 3,
-      telegram: 'connected',
-      newestReports: reports
-        .slice()
-        .sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); })
-        .slice(0, SETTINGS.newestCount),
-      activity: MOCK_ACTIVITY.slice(0, SETTINGS.activityCount).map(function (a) {
-        return { kind: a[0], title: a[1], detail: a[2], created_at: minutesAgo(a[3]) };
-      })
-    };
-  }
-
-
   /* ================== 3. GET THE DATA ================== */
-  function readUser() {
-    let user = null;
-    const savedUser = localStorage.getItem('user');
-    if (savedUser) {
-      try {
-        const parsed = JSON.parse(savedUser);
-        if (parsed && typeof parsed === 'object') user = parsed;
-      } catch (error) {
-        console.warn('Ignoring invalid saved user data:', error);
-      }
-    }
-
-    return {
-      role: (user && user.role) || sessionStorage.getItem('campusLostFoundRole') || '',
-      name: (user && user.name) || sessionStorage.getItem('campusLostFoundName') || ''
-    };
-  }
-
   function goToLogin() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    sessionStorage.removeItem('campusLostFoundRole');
-    sessionStorage.removeItem('campusLostFoundName');
+    Api.logout();
     window.location.href = SETTINGS.loginPage;
   }
 
-  async function fetchDashboard() {
-    if (SETTINGS.useMock) return buildMockData();
-
-    const token = localStorage.getItem('token');
-    const res = await fetch(SETTINGS.apiBase + '/api/admin/dashboard', {
-      headers: { Authorization: 'Bearer ' + token }
-    });
-    if (res.status === 401 || res.status === 403) {
-      goToLogin();
-      throw new Error('Not allowed');
-    }
-    if (!res.ok) throw new Error('API error ' + res.status);
-    return res.json();
+  function fetchDashboard() {
+    return Api.request('/api/admin/dashboard');
   }
 
 
@@ -378,7 +280,7 @@
   }
 
   function setupProfile() {
-    const user = readUser();
+    const user = Api.user();
     if (!user || !user.name) return;               // keep the default "Admin Office"
     $('profile-name').textContent = user.name;
     const letters = user.name.trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join('');
@@ -388,7 +290,7 @@
 
   /* ================== START ================== */
   function init() {
-    const user = readUser();
+    const user = Api.user();
     if (!user || user.role !== 'admin') { goToLogin(); return; }
 
     drawIcons();
