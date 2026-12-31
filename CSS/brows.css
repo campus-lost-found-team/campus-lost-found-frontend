@@ -1,0 +1,262 @@
+/* Styles used only by brows.html. Load after common.css. */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.browse-hero-inner,
+.browse-content-inner {
+    width: min(var(--container), calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.browse-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.browse-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: -4px;
+    background: url("../image/background-brows.png") center 48% / cover no-repeat;
+    content: "";
+    filter: blur(2px) brightness(.6);
+}
+
+.browse-hero-inner {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.browse-hero h1 {
+    margin-bottom: 7px;
+    color: var(--white);
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.browse-hero p {
+    margin-bottom: 0;
+    color: var(--white);
+}
+
+.browse-report-button {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    border-radius: 10px;
+    color: var(--white);
+    background: var(--blue);
+    font-weight: 700;
+}
+
+.browse-report-button:hover {
+    background: #1045b3;
+}
+
+.browse-report-button span {
+    font-size: 22px;
+}
+
+.browse-content {
+    flex: 1;
+}
+
+.browse-content-inner {
+    padding: 24px 0 32px;
+}
+
+.browse-filters {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #d0def1;
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.browse-filter-row {
+    display: grid;
+    gap: 10px;
+}
+
+.browse-filter-row-top {
+    grid-template-columns: minmax(0, 1fr) 210px;
+}
+
+.browse-filter-row-bottom {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 86px;
+}
+
+.browse-search,
+.browse-select {
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #aebfdb;
+    border-radius: 10px;
+    background: var(--white);
+}
+
+.browse-search {
+    gap: 10px;
+    padding: 0 12px;
+    color: var(--muted);
+}
+
+.browse-search svg {
+    width: 18px;
+    flex: 0 0 auto;
+}
+
+.browse-search input,
+.browse-select select {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    background: transparent;
+}
+
+.browse-search input {
+    padding: 0;
+}
+
+.browse-select select {
+    padding: 0 12px;
+    cursor: pointer;
+}
+
+.report-type-tabs {
+    min-height: 48px;
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid #aebfdb;
+    border-radius: 10px;
+}
+
+.report-type-tab {
+    flex: 1;
+    border: 0;
+    border-radius: 7px;
+    color: var(--navy);
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.report-type-tab:hover {
+    background: var(--pale-blue);
+}
+
+.report-type-tab.is-selected {
+    color: var(--white);
+    background: var(--blue);
+}
+
+.browse-clear-button {
+    min-height: 48px;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    color: var(--blue);
+    background: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.browse-clear-button:hover {
+    background: #f4f8ff;
+}
+
+.browse-search:focus-within,
+.browse-select:focus-within,
+.report-type-tab:focus-visible,
+.browse-clear-button:focus-visible,
+.browse-report-button:focus-visible {
+    outline: 3px solid #1852ce40;
+    outline-offset: 2px;
+}
+
+.report-count {
+    margin: 20px 0 12px;
+    color: var(--muted);
+}
+
+.report-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.browse-item-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.browse-item-card h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+@media (max-width: 900px) {
+    .browse-hero-inner,
+    .browse-content-inner {
+            width: min(720px, calc(100% - 40px));
+        }
+
+    .report-results {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+    .browse-filter-row-bottom {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+}
+
+@media (max-width: 640px) {
+    .browse-hero-inner,
+    .browse-content-inner {
+            width: calc(100% - 36px);
+        }
+
+    .browse-hero-inner {
+            min-height: 0;
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 24px 0;
+        }
+
+    .browse-hero h1 {
+            font-size: 30px;
+        }
+
+    .browse-filter-row-top,
+    .browse-filter-row-bottom,
+    .report-results {
+            grid-template-columns: 1fr;
+        }
+
+    .browse-filters {
+            padding: 12px;
+        }
+}
