@@ -1,108 +1,67 @@
-// Search and filters for brows.html
+/* brows.html: search and filters, answered by the backend */
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const form = document.querySelector(".browse-filters");
+    const search = $("report-search"), category = $("report-category");
+    const place = $("report-location"), status = $("report-status");
+    const tabs = document.querySelectorAll(".report-type-tab");
+    const results = $("report-results"), count = document.querySelector(".report-count");
+    let type = "all", job = 0, page = 1, timer;
 
-const form = document.querySelector(".browse-filters");
-const searchInput = document.querySelector("#report-search");
-const categorySelect = document.querySelector("#report-category");
-const locationSelect = document.querySelector("#report-location");
-const statusSelect = document.querySelector("#report-status");
-const clearButton = document.querySelector("#clear-filters");
-const tabs = document.querySelectorAll(".report-type-tab");
-const countText = document.querySelector(".report-count");
-const results = document.querySelector("#report-results");
-const cards = results.querySelectorAll(".browse-item-link");
+    const more = Api.el("button", "browse-clear-button", "Load more");
+    more.type = "button";
+    more.hidden = true;
+    results.after(more);
 
-let selectedType = "all";
+    async function load(append = false) {
+        const current = ++job; // ignore answers that arrive late
+        page = append ? page + 1 : 1;
+        const q = new URLSearchParams({ page, limit: 24 });
+        if (type !== "all") q.set("type", type);
+        [["q", search], ["category", category], ["location", place], ["status", status]]
+            .forEach(([key, field]) => { if (field.value.trim()) q.set(key, field.value.trim()); });
+        try {
+            const data = await Api.request("/api/items?" + q);
+            if (current !== job) return;
+            if (!append) results.replaceChildren();
+            results.append(...data.items.map(Api.card));
+            count.textContent = data.total
+                ? `Showing ${results.children.length} of ${data.total} reports`
+                : "No reports match your search.";
+            more.hidden = results.children.length >= data.total;
+        } catch (err) {
+            if (current !== job) return;
+            results.replaceChildren();
+            more.hidden = true;
+            count.textContent = err.message;
+        }
+    }
 
-// Message shown when nothing matches
-const emptyMessage = document.createElement("p");
-emptyMessage.textContent = "No reports match your search.";
-emptyMessage.hidden = true;
-results.after(emptyMessage);
+    function selectType(value) {
+        type = value;
+        tabs.forEach((tab) => {
+            const on = tab.dataset.reportType === value;
+            tab.classList.toggle("is-selected", on);
+            tab.setAttribute("aria-pressed", String(on));
+        });
+    }
 
-// Turn card text (e.g. "Bus Stop") into a dropdown value (e.g. "other")
-function toOptionValue(select, text) {
-  const clean = text.toLowerCase();
-  const match = [...select.options].find(
-    (option) => option.value && clean.includes(option.text.toLowerCase())
-  );
-  return match ? match.value : "other";
-}
+    search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(load, 300); });
+    [category, place, status].forEach((s) => s.addEventListener("change", () => load()));
+    tabs.forEach((t) => t.addEventListener("click", () => { selectType(t.dataset.reportType); load(); }));
+    form.addEventListener("submit", (e) => { e.preventDefault(); load(); });
+    $("clear-filters").addEventListener("click", () => { form.reset(); selectType("all"); load(); });
+    more.addEventListener("click", () => load(true));
 
-// Read the details of one card from the HTML
-function getCardData(card) {
-  const category = card.querySelector(".item-showcase-category").textContent;
-  const place = card.querySelector(".item-showcase-meta").textContent;
-
-  let status = "open";
-  if (card.querySelector(".item-showcase-returned")) status = "returned";
-  if (card.querySelector(".item-showcase-claimed")) status = "claimed";
-
-  return {
-    text: card.textContent.toLowerCase().replace(/\s+/g, " "),
-    type: card.querySelector(".status-lost") ? "lost" : "found",
-    category: toOptionValue(categorySelect, category),
-    location: toOptionValue(locationSelect, place),
-    status: status,
-  };
-}
-
-function filterReports() {
-  const keyword = searchInput.value.trim().toLowerCase();
-  let count = 0;
-
-  cards.forEach((card) => {
-    const item = getCardData(card);
-
-    const isMatch =
-      item.text.includes(keyword) &&
-      (selectedType === "all" || item.type === selectedType) &&
-      (!categorySelect.value || item.category === categorySelect.value) &&
-      (!locationSelect.value || item.location === locationSelect.value) &&
-      (!statusSelect.value || item.status === statusSelect.value);
-
-    card.style.display = isMatch ? "" : "none";
-    if (isMatch) count++;
-  });
-
-  countText.textContent = `Showing ${count} ${count === 1 ? "report" : "reports"}`;
-  emptyMessage.hidden = count > 0;
-}
-
-function selectType(type) {
-  selectedType = type;
-  tabs.forEach((tab) => {
-    const isSelected = tab.dataset.reportType === type;
-    tab.classList.toggle("is-selected", isSelected);
-    tab.setAttribute("aria-pressed", isSelected);
-  });
-  filterReports();
-}
-
-// Events
-searchInput.addEventListener("input", filterReports);
-[categorySelect, locationSelect, statusSelect].forEach((select) =>
-  select.addEventListener("change", filterReports)
-);
-tabs.forEach((tab) =>
-  tab.addEventListener("click", () => selectType(tab.dataset.reportType))
-);
-
-// Stop the page from reloading when Enter is pressed
-form.addEventListener("submit", (event) => event.preventDefault());
-
-clearButton.addEventListener("click", () => {
-  form.reset();
-  selectType("all");
-});
-
-// Allow links such as brows.html?q=keys&category=keys
-const params = new URLSearchParams(window.location.search);
-searchInput.value = params.get("q") || "";
-categorySelect.value = params.get("category") || "";
-locationSelect.value = params.get("location") || "";
-statusSelect.value = params.get("status") || "";
-const requestedType = params.get("type");
-if (requestedType === "lost" || requestedType === "found") {
-  selectType(requestedType);
-}
-filterReports();
+    (async () => {
+        Api.fill(place, Api.PLACES);
+        try { await Api.fillCategories(category); } catch { /* load() shows the error */ }
+        const p = new URLSearchParams(location.search);
+        search.value = p.get("q") || "";
+        category.value = p.get("category") || "";
+        place.value = p.get("location") || "";
+        status.value = p.get("status") || "";
+        if (["lost", "found"].includes(p.get("type"))) selectType(p.get("type"));
+        load();
+    })();
+})();

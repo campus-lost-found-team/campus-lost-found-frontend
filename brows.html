@@ -138,42 +138,8 @@
                     </div>
                 </form>
 
-                <p class="report-count" aria-live="polite">Showing <span id="report-count">2</span> reports</p>
-                <div class="report-results" id="report-results" aria-live="polite">
-                    <a class="browse-item-card browse-item-link" href="item-detail.html?item=house-keys"
-                        aria-label="View House Keys details">
-                        <img class="item-showcase-image" src="image/key.png" alt="Set of house keys">
-                        <div class="item-showcase-content">
-                            <div class="item-showcase-badges">
-                                <span class="status status-found">Found</span>
-                                <span class="item-showcase-sample">Sample</span>
-                            </div>
-                            <h2>House Keys</h2>
-                            <p class="item-showcase-category">Keys</p>
-                            <p class="item-showcase-meta"><span aria-hidden="true">📍</span> Bus Stop</p>
-                            <p class="item-showcase-meta"><span aria-hidden="true">🗓️</span> 17 Dec 2026</p>
-                            <p class="item-showcase-description">Set of house keys found near the bus stop.</p>
-                            <span class="item-showcase-action">View Details</span>
-                        </div>
-                    </a>
-                    <a class="item-showcase-card browse-item-link" href="item-detail.html?item=wallet"
-                        aria-label="View Wallet details">
-                        <img class="item-showcase-image wallet-image" src="image/wallet.png" alt="Black leather wallet">
-                        <div class="item-showcase-content">
-                            <div class="item-showcase-badges">
-                                <span class="status status-found">Found</span>
-                                <span class="item-showcase-returned">Returned</span>
-                                <span class="item-showcase-sample">Sample</span>
-                            </div>
-                            <h2>Wallet</h2>
-                            <p class="item-showcase-category">Personal Belongings</p>
-                            <p class="item-showcase-meta"><span aria-hidden="true">📍</span> Main Gate</p>
-                            <p class="item-showcase-meta"><span aria-hidden="true">🗓️</span> 8 Dec 2026</p>
-                            <p class="item-showcase-description">Brown leather wallet. Returned to its owner.</p>
-                            <span class="item-showcase-action">View Details</span>
-                        </div>
-                    </a>
-                </div>
+                <p class="report-count" aria-live="polite">Loading...</p>
+                <div class="report-results" id="report-results" aria-live="polite"></div>
             </div>
         </section>
     </main>
@@ -188,7 +154,8 @@
             <span class="footer-credit">Team 5 · WEP Generation 2027</span>
         </div>
     </footer>
+<script src="Js/api.js"></script>
+<script src="Js/brows.js"></script>
 </body>
-<script src="JS/brows.js" defer></script>
 
 </html>
