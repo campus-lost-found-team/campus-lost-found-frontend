@@ -184,3 +184,8 @@
             min-width: 0;
         }
 }
+
+/* long claim messages and the admin buttons wrap instead of squeezing the title */
+.item-row { flex-wrap: wrap; }
+.item-row .item-info { min-width: 180px; }
+.item-row .item-note { flex: 1 1 220px; overflow-wrap: anywhere; }

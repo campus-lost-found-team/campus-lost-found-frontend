@@ -52,94 +52,40 @@
         <!-- Stat cards -->
         <section class="stats" id="stats">
             <div class="stat-card">
-                <p class="stat-number" id="statOpenLost">2</p>
+                <p class="stat-number" id="statOpenLost">0</p>
                 <p class="stat-label">Open lost</p>
             </div>
             <div class="stat-card">
-                <p class="stat-number" id="statOpenFound">1</p>
+                <p class="stat-number" id="statOpenFound">0</p>
                 <p class="stat-label">Open found</p>
             </div>
             <div class="stat-card">
-                <p class="stat-number" id="statPendingClaims">1</p>
+                <p class="stat-number" id="statPendingClaims">0</p>
                 <p class="stat-label">Pending claims</p>
             </div>
             <div class="stat-card">
-                <p class="stat-number" id="statClosed">3</p>
+                <p class="stat-number" id="statClosed">0</p>
                 <p class="stat-label">Returned / closed</p>
             </div>
         </section>
 
         <!-- Tabs: data-filter is "all", "lost", "found" or "claims" -->
         <div class="tabs" id="tabs" role="group" aria-label="Filter my items">
-            <button type="button" class="tab is-active" data-filter="all" aria-pressed="true">All (<span id="countAll">4</span>)</button>
-            <button type="button" class="tab" data-filter="lost" aria-pressed="false">Lost (<span id="countLost">1</span>)</button>
-            <button type="button" class="tab" data-filter="found" aria-pressed="false">Found (<span id="countFound">1</span>)</button>
-            <button type="button" class="tab" data-filter="claims" aria-pressed="false">Claims (<span id="countClaims">2</span>)</button>
+            <button type="button" class="tab is-active" data-filter="all" aria-pressed="true">All (<span id="countAll">0</span>)</button>
+            <button type="button" class="tab" data-filter="lost" aria-pressed="false">Lost (<span id="countLost">0</span>)</button>
+            <button type="button" class="tab" data-filter="found" aria-pressed="false">Found (<span id="countFound">0</span>)</button>
+            <button type="button" class="tab" data-filter="claims" aria-pressed="false">Claims (<span id="countClaims">0</span>)</button>
         </div>
 
         <!-- Item list. Each row has data-id, data-type (lost/found) and data-claim (true/false) for filtering -->
-        <section class="item-list" id="itemList">
-
-            <article class="item-row" data-id="1" data-type="found" data-claim="false">
-                <div class="item-photo">
-                    <img src="image/bottle.png" alt="Black water bottle">
-                </div>
-                <div class="item-info">
-                    <h2 class="item-name"><a href="item-detail.html?item=water-bottle">Water bottle</a></h2>
-                    <p class="item-meta">Library · Reported 2 hours ago</p>
-                </div>
-                <p class="item-note">No claims yet</p>
-                <span class="badge badge-found">Found</span>
-                <a href="item-detail.html?item=water-bottle" class="btn btn-outline">View details</a>
-            </article>
-
-            <article class="item-row" data-id="2" data-type="lost" data-claim="false">
-                <div class="item-photo">
-                    <img src="image/key.png" alt="Set of keys">
-                </div>
-                <div class="item-info">
-                    <h2 class="item-name"><a href="item-detail.html?item=lost-keys">Keys</a></h2>
-                    <p class="item-meta">Cafeteria · Reported yesterday</p>
-                </div>
-                <p class="item-note">1 possible match</p>
-                <span class="badge badge-lost">Lost</span>
-                <a href="item-detail.html?item=lost-keys" class="btn btn-outline">View details</a>
-            </article>
-
-            <article class="item-row" data-id="3" data-type="claim" data-claim="true">
-                <div class="item-photo">
-                    <img src="image/usb.png" alt="Black USB drive">
-                </div>
-                <div class="item-info">
-                    <h2 class="item-name"><a href="item-detail.html?item=usb-drive">USB drive</a></h2>
-                    <p class="item-meta">Lab 3 · Reported 2 days ago</p>
-                </div>
-                <p class="item-note">1 claim in review</p>
-                <span class="badge badge-pending">Pending</span>
-                <a href="item-detail.html?item=usb-drive" class="btn btn-outline">View details</a>
-            </article>
-
-            <article class="item-row" data-id="4" data-type="claim" data-claim="true">
-                <div class="item-photo">
-                    <img src="image/book.png" alt="Black spiral notebook">
-                </div>
-                <div class="item-info">
-                    <h2 class="item-name"><a href="item-detail.html?item=notebook">Notebook</a></h2>
-                    <p class="item-meta">Classroom B2 · Reported 3 days ago</p>
-                </div>
-                <p class="item-note">Returned to owner</p>
-                <span class="badge badge-claimed">Claimed</span>
-                <a href="item-detail.html?item=notebook" class="btn btn-outline">View details</a>
-            </article>
-
-        </section>
+        <section class="item-list" id="itemList"></section>
 
         <!-- Shown by JS when a tab has no items -->
         <p class="empty-state" id="emptyState" hidden>Nothing here yet.</p>
 
         <!-- Help note -->
         <p class="info-note">
-            Need to change a report? Open it and choose Edit. Staff review every claim before they share any contact
+            Need to change a report? Staff review every claim before they share any contact
             details.
         </p>
 
@@ -156,6 +102,8 @@
         </div>
     </footer>
 
+<script src="Js/api.js"></script>
+<script src="Js/my-item.js"></script>
 </body>
 
-</html>
+</html>
