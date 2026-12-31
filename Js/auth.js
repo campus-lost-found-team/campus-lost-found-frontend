@@ -1,67 +1,47 @@
+/* login.html: log in, or create an account */
 (() => {
-    const form = document.getElementById("loginForm");
-    if (!form) return;
+    const $ = (id) => document.getElementById(id);
+    const form = $("loginForm");
+    let registering = false;
 
-    const roleInput = document.getElementById("role");
-    const roleButtons = Array.from(document.querySelectorAll("#roleToggle [data-role]"));
-    const identifier = document.getElementById("identifier");
-    const password = document.getElementById("password");
-    const formError = document.getElementById("formError");
-    const demoNote = document.getElementById("adminDemoNote");
-    const staffNote = document.getElementById("staffNote");
-
-    const setRole = (role) => {
-        roleInput.value = role;
-        roleButtons.forEach((button) => {
-            const selected = button.dataset.role === role;
-            button.classList.toggle("is-active", selected);
-            button.setAttribute("aria-pressed", String(selected));
-        });
-        demoNote.hidden = role !== "admin";
-        staffNote.hidden = role === "admin";
-        staffNote.textContent = role === "staff"
-            ? "Staff accounts are created by the campus admin."
-            : "Student sign-in is not connected in this demo.";
-        formError.hidden = true;
-    };
-
-    roleButtons.forEach((button) => {
-        button.addEventListener("click", () => setRole(button.dataset.role));
+    $("togglePassword").addEventListener("click", (e) => {
+        const password = $("password");
+        const visible = password.type === "text";
+        password.type = visible ? "password" : "text";
+        e.currentTarget.textContent = visible ? "Show" : "Hide";
+        e.currentTarget.setAttribute("aria-pressed", String(!visible));
     });
 
-    document.getElementById("useAdminDemo").addEventListener("click", () => {
-        setRole("admin");
-        identifier.value = "admin@school.edu";
-        password.value = "admin123";
-        password.focus();
+    $("modeBtn").addEventListener("click", () => {
+        registering = !registering;
+        $("nameField").hidden = !registering;
+        $("fullName").required = registering;
+        $("formTitle").textContent = registering ? "Create account" : "Log in";
+        $("loginBtn").textContent = registering ? "Create account" : "Log in";
+        $("modeBtn").textContent = registering ? "I already have an account" : "Create an account";
+        $("formError").hidden = true;
     });
 
-    document.getElementById("togglePassword").addEventListener("click", (event) => {
-        const toggle = event.currentTarget;
-        const isVisible = password.type === "text";
-        password.type = isVisible ? "password" : "text";
-        toggle.textContent = isVisible ? "Show" : "Hide";
-        toggle.setAttribute("aria-pressed", String(!isVisible));
-    });
-
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        formError.hidden = true;
-
-        if (roleInput.value !== "admin") {
-            formError.textContent = "Student and staff sign-in is not connected in this demo. Select Admin to use the dashboard demo.";
-            formError.hidden = false;
-            return;
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        $("formError").hidden = true;
+        $("loginBtn").disabled = true;
+        const email = $("identifier").value.trim();
+        const password = $("password").value;
+        try {
+            if (registering) {
+                await Api.request("/api/auth/register", { method: "POST", body: { name: $("fullName").value, email, password } });
+            }
+            const data = await Api.request("/api/auth/login", { method: "POST", body: { email, password } });
+            Api.saveLogin(data, $("remember").checked);
+            // only follow links to our own pages
+            const next = new URLSearchParams(location.search).get("next") || "";
+            location.href = /^[\w-]+\.html(\?.*)?$/.test(next) ? next
+                : data.user.role === "admin" ? "admin-dashboard.html" : "my-item.html";
+        } catch (err) {
+            $("formError").textContent = err.message;
+            $("formError").hidden = false;
+            $("loginBtn").disabled = false;
         }
-
-        if (identifier.value.trim().toLowerCase() !== "admin@school.edu" || password.value !== "admin123") {
-            formError.textContent = "Admin demo sign-in failed. Check the email and password shown below.";
-            formError.hidden = false;
-            return;
-        }
-
-        sessionStorage.setItem("campusLostFoundRole", "admin");
-        sessionStorage.setItem("campusLostFoundName", "Admin Office");
-        window.location.assign("admin-dashboard.html?tab=dashboard");
     });
 })();
