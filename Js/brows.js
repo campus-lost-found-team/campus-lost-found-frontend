@@ -26,9 +26,9 @@
             if (!append) results.replaceChildren();
             results.append(...data.items.map(Api.card));
             count.textContent = data.total
-                ? `Showing ${results.children.length} of ${data.total} reports`
+                ? `Showing ${results.querySelectorAll('.browse-item-card').length} of ${data.total} reports`
                 : "No reports match your search.";
-            more.hidden = results.children.length >= data.total;
+            more.hidden = results.querySelectorAll('.browse-item-card').length >= data.total;
         } catch (err) {
             if (current !== job) return;
             results.replaceChildren();

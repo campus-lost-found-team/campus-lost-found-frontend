@@ -43,7 +43,7 @@
                 const button = Api.el("button", style, label);
                 button.type = "button";
                 button.addEventListener("click", async () => {
-                    const text = prompt(label + " this claim. Note for the person (optional):", "");
+                    const text = await ask(label + " this claim. Note for the person (optional):", true);
                     if (text === null) return;
                     try {
                         await Api.request(`/api/claims/${claim.id}/${action}`, { method: "PATCH", body: { note: text } });

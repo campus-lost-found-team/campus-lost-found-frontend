@@ -2,7 +2,7 @@
 (() => {
     const $ = (id) => document.getElementById(id);
     const form = $("loginForm");
-    let registering = false;
+    const registering = location.pathname.endsWith("signup.html");
 
     $("togglePassword").addEventListener("click", (e) => {
         const password = $("password");
@@ -12,14 +12,15 @@
         e.currentTarget.setAttribute("aria-pressed", String(!visible));
     });
 
+    // signup.html is the create account page; login.html only logs in
+    if (registering) {
+        $("nameField").hidden = false;
+        $("fullName").required = true;
+        $("loginBtn").textContent = "Create account";
+        $("modeBtn").textContent = "I already have an account";
+    }
     $("modeBtn").addEventListener("click", () => {
-        registering = !registering;
-        $("nameField").hidden = !registering;
-        $("fullName").required = registering;
-        $("formTitle").textContent = registering ? "Create account" : "Log in";
-        $("loginBtn").textContent = registering ? "Create account" : "Log in";
-        $("modeBtn").textContent = registering ? "I already have an account" : "Create an account";
-        $("formError").hidden = true;
+        location.href = registering ? "login.html" : "signup.html";
     });
 
     form.addEventListener("submit", async (e) => {
@@ -37,7 +38,7 @@
             // only follow links to our own pages
             const next = new URLSearchParams(location.search).get("next") || "";
             location.href = /^[\w-]+\.html(\?.*)?$/.test(next) ? next
-                : data.user.role === "admin" ? "admin-dashboard.html" : "my-item.html";
+                : "account.html";
         } catch (err) {
             $("formError").textContent = err.message;
             $("formError").hidden = false;

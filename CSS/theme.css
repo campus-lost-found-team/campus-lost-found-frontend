@@ -1,0 +1,23 @@
+/* shared polish for every page */
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body { -webkit-font-smoothing: antialiased; }
+.site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.85); backdrop-filter: blur(12px); transition: box-shadow .25s; }
+.site-header.is-scrolled { box-shadow: 0 6px 24px rgba(9,39,104,.12); }
+a, button, .btn, input, select, textarea { transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .15s; }
+button:not(:disabled):active, .btn:active { transform: scale(.97); }
+button:not(:disabled):hover, .btn:hover { box-shadow: 0 6px 16px rgba(24,82,206,.22); }
+:focus-visible { outline: 3px solid #f5b301; outline-offset: 2px; }
+input:focus, select:focus, textarea:focus { border-color: #1852ce; box-shadow: 0 0 0 4px rgba(24,82,206,.14); }
+.fx { opacity: 0; translate: 0 18px; transition: opacity .5s, translate .5s, transform .25s, box-shadow .25s; }
+.fx.fx-in { opacity: 1; translate: 0 0; }
+.fx.fx-lift:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(9,39,104,.14); }
+.fx img { transition: transform .4s; }
+.fx-lift:hover img { transform: scale(1.05); }
+.fx-top { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #1852ce; color: #fff; cursor: pointer; opacity: 0; pointer-events: none; }
+.fx-top.show { opacity: 1; pointer-events: auto; }
+.fx-top svg { width: 20px; height: 20px; vertical-align: middle; }
+.fx-bar { position: fixed; top: 0; left: 0; z-index: 100; height: 3px; background: #f5b301; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .fx { opacity: 1; translate: 0 0; }
+}

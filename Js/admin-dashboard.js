@@ -310,3 +310,303 @@
     init();
   }
 })();
+/* Keep every page inside the dashboard */
+(function () {
+  const content = document.querySelector('.main .content');
+  const frame = document.createElement('iframe');
+  frame.className = 'page-frame';
+  frame.title = 'Page';
+  frame.hidden = true;
+  content.after(frame);
+
+  const panel = document.createElement('main');
+  panel.className = 'content panel';
+  panel.hidden = true;
+  content.after(panel);
+  const el = Api.el;
+  let view = {};
+  let seq = 0;
+
+  function button(text, run, danger) {
+    const b = el('button', 'act' + (danger ? ' danger' : ''), text);
+    b.type = 'button';
+    b.onclick = run;
+    return b;
+  }
+  async function act(question, method, path) {
+    if (!(await window.ask(question))) return;
+    try { await Api.request(path, { method: method }); load(); }
+    catch (err) { window.alert(err.message); }
+  }
+  function choice(label, key, values) {
+    const s = el('select');
+    s.setAttribute('aria-label', label);
+    [''].concat(values).forEach(function (v) {
+      const o = el('option', '', v || 'All ' + label);
+      o.value = v;
+      s.append(o);
+    });
+    s.value = view[key] || '';
+    s.onchange = function () { view[key] = s.value; view.page = 1; load(); };
+    return s;
+  }
+
+  // number cards above each table
+  async function cards(claims) {
+    let list;
+    if (claims) {
+      const totals = await Promise.all(['', 'pending', 'approved', 'rejected'].map(function (st) {
+        return Api.request('/api/claims?limit=1' + (st ? '&status=' + st : ''));
+      }));
+      list = ['Total claims', 'Pending', 'Approved', 'Rejected'].map(function (n, i) { return [n, totals[i].total]; });
+    } else {
+      const st = (await Api.request('/api/admin/dashboard')).stats;
+      list = [['Total', st.total], ['Lost', st.lost], ['Found', st.found], ['Returned', st.returned]];
+    }
+    const box = el('div', 'sum');
+    list.forEach(function (c) {
+      const d = el('div', '', c[0]);
+      d.append(el('strong', '', String(c[1])));
+      box.append(d);
+    });
+    return box;
+  }
+
+  async function load() {
+    const n = ++seq;
+    if (view.settings) return settingsView(n);
+    const claims = view.name === 'claims';
+    const q = new URLSearchParams({ page: view.page, limit: view.cards || (claims && view.q) ? 50 : 10 });
+    ['q', 'type', 'status', 'mine'].forEach(function (k) { if (view[k]) q.set(k, view[k]); });
+    const bar = el('div', 'panel-bar');
+    bar.append(el('h2', '', claims ? 'Claims' : view.mine ? 'My items' : view.cards ? 'Browse items' : 'Reports'));
+    if (!claims) bar.append(choice('types', 'type', ['lost', 'found']));
+    bar.append(choice('statuses', 'status', claims ? ['pending', 'approved', 'rejected'] : ['open', 'claimed', 'returned']));
+
+    let data, sum = '';
+    try { if (!view.mine && !view.inline) sum = await cards(claims); data = await Api.request((claims ? '/api/claims?' : '/api/items?') + q); }
+    catch (err) { panel.replaceChildren(bar, el('p', '', err.message)); return; }
+
+    if (n !== seq) return;
+    if (view.cards) {
+      const grid = el('div', 'ui-group-grid');
+      data.items.forEach(function (item) { grid.append(Api.card(item)); });
+      panel.replaceChildren(bar, data.items.length ? grid : el('p', '', 'No items found.'));
+      return;
+    }
+
+    const table = el('table');
+    const head = table.insertRow();
+    (claims ? ['Item', 'Claimed by', 'Proof', 'Status', 'Actions'] : ['Title', 'Type', 'Location', 'Status', 'Dates', 'Actions'])
+      .forEach(function (t) { head.append(el('th', '', t)); });
+    const find = (view.q || '').toLowerCase();
+    const rows = !claims ? data.items : data.claims.filter(function (r) {
+      return (r.item_title + ' ' + r.claimant_name + ' ' + r.message).toLowerCase().indexOf(find) > -1;
+    });
+    rows.forEach(function (r) {
+      const tr = table.insertRow();
+      (claims ? [r.item_title, r.claimant_name, r.message, r.status] : [r.title, r.type, r.location, r.status, Api.when(r)])
+        .forEach(function (v, i) {
+          const td = tr.insertCell();
+          td.append(i === 3 || (!claims && i === 1) ? el('span', 'tag ' + v, v) : v || '');
+        });
+      const td = tr.insertCell();
+      if (claims && r.status === 'pending') {
+        td.append(button('Approve', function () { act('Approve this claim?', 'PATCH', '/api/claims/' + r.id + '/approve'); }),
+          button('Reject', function () { act('Reject this claim?', 'PATCH', '/api/claims/' + r.id + '/reject'); }, true));
+      } else if (!claims) {
+        td.append(button(r.image_url ? 'Change photo' : 'Add photo', function () {
+          const file = el('input');
+          file.type = 'file'; file.accept = 'image/png,image/jpeg,image/webp';
+          file.onchange = async function () {
+            const body = new FormData();
+            body.append('image', file.files[0]);
+            try { await Api.request('/api/items/' + r.id + '/image', { method: 'POST', body: body }); load(); }
+            catch (err) { window.alert(err.message); }
+          };
+          file.click();
+        }));
+        td.append(button('Edit', async function () {
+          const title = await window.ask('New title', true, r.title);
+          if (!title) return;
+          try { await Api.request('/api/items/' + r.id, { method: 'PUT', body: { title: title } }); load(); }
+          catch (err) { window.alert(err.message); }
+        }));
+        if (r.status !== 'returned') td.append(button('Returned', function () { act('Mark "' + r.title + '" as returned?', 'PATCH', '/api/items/' + r.id + '/returned'); }));
+        td.append(button('Delete', function () { act('Delete "' + r.title + '"? This cannot be undone.', 'DELETE', '/api/items/' + r.id); }, true));
+      }
+    });
+
+    const pager = el('div', 'panel-bar');
+    const prev = button('Previous', function () { view.page--; load(); });
+    const next = button('Next', function () { view.page++; load(); });
+    prev.disabled = view.page <= 1;
+    next.disabled = view.page * 10 >= data.total;
+    pager.append(el('span', '', data.total + ' records, page ' + view.page), prev, next);
+
+    const wrap = el('div', 'table-wrap');
+    wrap.append(table);
+    panel.replaceChildren(sum, bar, wrap, pager);
+  }
+
+  async function settingsView(n) {
+    const data = await Promise.all([Api.request('/api/settings'), Api.request('/api/meta'), Api.request('/api/admin/users')]);
+    if (n !== seq) return;
+    const now = data[0].settings;
+    const form = el('form', 'set');
+    form.append(el('h2', '', 'Website settings'));
+    [['site_name', 'Website name'], ['home_title', 'Home page title'], ['home_text', 'Home page text'], ['announcement', 'Announcement (empty = hidden)'],
+      ['categories', 'Categories, one per line'], ['locations', 'Locations, one per line']].forEach(function (f) {
+      const many = f[0] === 'categories' || f[0] === 'locations';
+      const input = el(many ? 'textarea' : 'input');
+      input.name = f[0];
+      input.value = many ? data[1][f[0]].join('\n') : now[f[0]] || '';
+      if (many) input.rows = 6;
+      const label = el('label', '', f[1]);
+      label.append(input);
+      form.append(label);
+    });
+    form.append(el('button', 'act', 'Save settings'));
+    form.onsubmit = async function (e) {
+      e.preventDefault();
+      try {
+        await Api.request('/api/admin/settings', { method: 'PUT', body: Object.fromEntries(new FormData(form)) });
+        window.alert('Settings saved');
+      } catch (err) { window.alert(err.message); }
+    };
+    const table = el('table');
+    const head = table.insertRow();
+    ['Name', 'Email', 'Role', 'Actions'].forEach(function (t) { head.append(el('th', '', t)); });
+    data[2].users.forEach(function (u) {
+      const tr = table.insertRow();
+      [u.name, u.email, u.role].forEach(function (v) { tr.insertCell().textContent = v; });
+      if (u.reset_requested_at) tr.cells[0].append(el('span', 'tag lost', 'forgot password'));
+      const td = tr.insertCell();
+      td.append(button('Reset password', async function () {
+        if (!(await window.ask('Did you check the ID of ' + u.name + '? Create a temporary password?'))) return;
+        try {
+          const res = await Api.request('/api/admin/users/' + u.id + '/reset', { method: 'POST' });
+          await window.ask('Give this temporary password to the user. It is shown only now.', true, res.password);
+          load();
+        } catch (err) { window.alert(err.message); }
+      }), button(u.role === 'admin' ? 'Make user' : 'Make admin', async function () {
+        if (!(await window.ask('Change the role of ' + u.name + '?'))) return;
+        try { await Api.request('/api/admin/users/' + u.id + '/role', { method: 'PATCH', body: { role: u.role === 'admin' ? 'user' : 'admin' } }); load(); }
+        catch (err) { window.alert(err.message); }
+      }, true));
+    });
+    const wrap = el('div', 'table-wrap');
+    wrap.append(table);
+    panel.replaceChildren(form, el('h2', '', 'Users'), wrap);
+  }
+
+  function mark(href) {
+    let done = false;
+    document.querySelectorAll('.sidebar a.nav-link').forEach(function (a) {
+      const on = !done && a.getAttribute('href') === href;
+      done = done || on;
+      a.classList.toggle('is-active', on);
+    });
+  }
+  function showDashboard() {
+    frame.hidden = true;
+    panel.hidden = true;
+    content.hidden = false;
+    mark('admin-dashboard.html');
+  }
+  function open(href, inline) {
+    if (href.indexOf('admin-dashboard.html') === 0) return showDashboard();
+    content.hidden = !inline;
+    if (inline) document.querySelector('.quick').after(panel); else content.after(panel);
+    const url = new URL(href, window.location.href);
+    const file = url.pathname.split('/').pop();
+    const table = file === 'brows.html' || file === 'my-item.html';
+    panel.hidden = !table;
+    frame.hidden = table;
+    if (table) {
+      const p = url.searchParams;
+      view = {
+        inline: inline,
+        settings: p.get('view') === 'settings',
+        cards: p.get('view') === 'cards',
+        name: p.get('tab') === 'claims' ? 'claims' : 'items',
+        page: 1,
+        q: p.get('q'),
+        type: p.get('type'),
+        status: p.get('status'),
+        mine: file === 'my-item.html' && p.get('tab') !== 'claims' ? 'true' : ''
+      };
+      load();
+    } else {
+      frame.src = href;
+    }
+    if (!inline) mark(href);
+    document.body.classList.remove('nav-open');
+  }
+
+  document.querySelector('.layout').addEventListener('click', function (e) {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (href.charAt(0) === '#') return showDashboard();
+    if (href.indexOf('.html') === -1) return;
+    e.preventDefault();
+    open(href, Boolean(link.closest('.quick')) && !href.startsWith('report.html'));
+  });
+
+  // results change while the admin types, and come back when the box is cleared
+  let wait;
+  document.getElementById('search-input').addEventListener('input', function () {
+    const text = this.value.trim();
+    clearTimeout(wait);
+    wait = setTimeout(function () {
+      if (!panel.hidden && !view.settings) { view.q = text; view.page = 1; load(); }
+      else if (text) open('brows.html?q=' + encodeURIComponent(text));
+    }, 300);
+  });
+
+  document.querySelector('.topbar .search').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const text = document.getElementById('search-input').value;
+    if (!panel.hidden && view.name === 'claims') { view.q = text; view.page = 1; load(); return; }
+    open('brows.html?q=' + encodeURIComponent(text));
+  });
+
+  // inside the frame, hide that page's own header and footer
+  frame.addEventListener('load', function () {
+    if (frame.hidden) return;
+    const page = frame.contentWindow;
+    if (page.location.pathname.endsWith('login.html')) { window.location.href = 'login.html'; return; }
+    if (page.location.pathname.endsWith('admin-dashboard.html')) return showDashboard();
+    const style = page.document.createElement('style');
+    style.textContent = '.site-header, .site-footer, footer { display: none !important; }';
+    page.document.head.appendChild(style);
+  });
+})();
+
+/* the admin box opens the admin profile and shows the profile picture */
+(function () {
+  const box = document.querySelector('.sidebar .profile');
+  if (!box) return;
+  box.tabIndex = 0;
+  box.setAttribute('role', 'link');
+  box.title = 'Open my profile';
+  function go() { location.href = 'account.html'; }
+  box.addEventListener('click', go);
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+
+  function picture() {
+    Api.request('/api/auth/me').then(function (data) {
+      const old = box.firstElementChild;
+      if (!old || !data.user.avatar_url) return;
+      const img = document.createElement('img');
+      img.className = old.className + ' profile-photo';
+      img.alt = '';
+      img.src = Api.photo({ image_url: data.user.avatar_url });
+      old.replaceWith(img);
+    }).catch(function () {});
+  }
+  picture();
+  // coming back with the Back button shows the newest picture
+  addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+})();

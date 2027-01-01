@@ -145,6 +145,7 @@
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
         message.hidden = true;
+        if (!photoFile) { showError("photo", "Add a photo of the item."); dropzone.scrollIntoView({ block: "center" }); return; }
 
         // map first so every field shows its error, not only the first one
         const results = Object.keys(rules).map((id) => ({ id, ok: validateField(id) }));
@@ -167,7 +168,7 @@
             const { item } = await Api.request("/api/items", { method: "POST", body });
             form.reset();
             clearPhoto();
-            setType("lost");
+            setType(new URLSearchParams(location.search).has("found") ? "found" : "lost");
             showError("photo", "");
             showMessage(`Your ${item.type} item report was saved.`, Api.link(item));
         } catch (err) {
