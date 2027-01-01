@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Log in to Campus Lost &amp; Found.">
+    <title>Sign up · Log in · Campus Lost &amp; Found</title>
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/common.css">
+    <link rel="stylesheet" href="CSS/login.css">
+  <link rel="stylesheet" href="CSS/ui.css">
+  <link rel="manifest" href="manifest.json">
+  <script src="Js/ui.js" defer></script>
+  <link rel="stylesheet" href="CSS/theme.css">
+  <script src="Js/motion.js" defer></script>
+</head>
+
+<body class="login-page">
+
+    <header class="site-header" id="home">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Campus Lost and Found home">
+                <span class="brand-mark" aria-hidden="true"><img src="image/hero-image/logo.png" alt=""></span>
+                <span class="brand-copy"><strong>Campus</strong><strong>Lost &amp; Found</strong><small>Report · Search
+                        ·
+                        Reclaim</small></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="brows.html">Browse</a>
+                <a class="nav-link" href="report.html">Report</a>
+                <a class="nav-link" href="my-item.html">My Items</a>
+                <a class="nav-link" href="login.html">Log in</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="container page login-layout">
+
+        <!-- Left: welcome panel -->
+        <section class="welcome-panel">
+            <h1 class="welcome-title">Find What You <span class="welcome-highlight">Lost.</span></h1>
+            <p class="welcome-text">Lost something on campus? Search found items and reclaim yours safely.</p>
+
+            <div class="hero-actions">
+                <a class="button button-primary" href="report.html">Report Lost Item</a>
+                <a class="button button-secondary" href="brows.html">Search Items</a>
+            </div>
+
+            <p class="welcome-text">PNC - Together, we make our campus a better place.</p>
+        </section>
+
+        <!-- Right: login form -->
+        <section class="card login-card">
+            <h2 class="login-title" id="formTitle">Create account</h2>
+            <p class="login-subtitle">New here? Create your free campus account.</p>
+
+            <form id="loginForm" method="post">
+
+                <div class="field" id="nameField" hidden>
+          <label class="label" for="fullName">Full name</label>
+          <input class="input" type="text" id="fullName" autocomplete="name" maxlength="100">
+        </div>
+
+                <div class="field">
+                    <label class="label" for="identifier" id="identifierLabel">Email</label>
+                    <input class="input" type="email" id="identifier" name="identifier" placeholder="name@campus.edu"
+                        autocomplete="username" required>
+                    <p class="error-msg" id="identifierError" hidden></p>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="password">Password</label>
+                    <div class="password-wrap">
+                        <input class="input" type="password" id="password" name="password" placeholder="Password"
+                            autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">Show</button>
+                    </div>
+                    <p class="error-msg" id="passwordError" hidden></p>
+                </div>
+
+                <div class="login-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <span>Remember me</span>
+                    </label>
+                    
+                </div>
+
+                <p class="error-msg form-error" id="formError" role="alert" hidden></p>
+
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log in</button>
+
+                <div class="divider"><span>or</span></div>
+
+                <button type="button" class="link-strong" id="modeBtn">Create an account</button>
+        <p class="login-footnote">New passwords need at least 8 characters.</p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-brand">Campus Lost &amp; Found</p>
+                <p class="footer-tagline">Report | Search | Reclaim</p>
+            </div>
+            <p class="footer-credit">Team 5 · WEP Generation 2027</p>
+        </div>
+    </footer>
+
+<script src="Js/api.js"></script>
+<script src="Js/auth.js"></script>
+</body>
+
+</html>

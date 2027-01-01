@@ -29,12 +29,16 @@
         set("item-category", item.category || "Other");
         set("item-location", item.location);
         set("item-date", Api.date(item.date_event));
+        $("item-date").previousElementSibling.textContent = item.type === "lost" ? "Lost on" : "Found on";
+        $("returnedRow").hidden = item.status !== "returned";
+        set("item-returned", item.returned_at ? Api.date(item.returned_at) : "Date not recorded");
         set("item-reported", Api.date(item.created_at));
 
         const open = item.status === "open";
         const canClaim = item.type === "found" && open && !item.is_owner;
         $("claimBtn").hidden = !canClaim;
         $("claimForm").hidden = true;
+        window.showFoundForm(item, $("claimBtn"), open);
         $("returnBtn").hidden = !(user?.role === "admin" && item.status !== "returned");
         $("deleteBtn").hidden = !(user && (user.role === "admin" || (item.is_owner && open)));
     }
@@ -56,13 +60,13 @@
     });
 
     $("returnBtn").addEventListener("click", async () => {
-        if (!confirm("Mark this item as returned to its owner?")) return;
+        if (!(await ask("Mark this item as returned to its owner?"))) return;
         try { await Api.request(`/api/items/${id}/returned`, { method: "PATCH" }); await load(); }
         catch (err) { say(err.message); }
     });
 
     $("deleteBtn").addEventListener("click", async () => {
-        if (!confirm("Delete this report?")) return;
+        if (!(await ask("Delete this report?"))) return;
         try { await Api.request("/api/items/" + id, { method: "DELETE" }); location.href = "brows.html"; }
         catch (err) { say(err.message); }
     });

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="CSS/account.css">
+  <link rel="stylesheet" href="CSS/theme.css">
+  <script src="Js/motion.js" defer></script>
+  <link rel="stylesheet" href="CSS/ui.css">
+  <script src="Js/ui.js" defer></script>
+</head>
+<body>
+  <div class="box">
+    <aside>
+      <div class="who"><img class="avatar" alt=""><strong id="sideName"></strong></div>
+      <a class="on" href="account.html">Profile</a>
+      <a href="my-item.html">My items</a>
+      <a href="my-item.html?tab=claims">My claims</a>
+      <a href="index.html">Back to website</a>
+      <a href="#" id="logout">Log out</a>
+    </aside>
+    <main>
+      <h1>Account</h1>
+      <p id="msg" role="status"></p>
+      <form id="profile">
+        <div class="pic">
+          <img class="avatar big" alt="Profile picture">
+          <div>
+            <label class="btn primary">Upload image<input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden></label>
+            <button type="button" class="btn" id="remove">Remove</button>
+            <small>PNG, JPEG or WebP under 5 MB</small>
+          </div>
+        </div>
+        <label>Name<input id="name" required maxlength="100"></label>
+        <label>Email<input id="email" readonly><small>Used to log in to your account</small></label>
+        <div class="end"><button type="reset" class="btn">Cancel</button><button class="btn primary">Save</button></div>
+      </form>
+      <form id="password">
+        <h2>Change password</h2>
+        <label>Current password<input type="password" id="current" required autocomplete="current-password"></label>
+        <label>New password<input type="password" id="next" required minlength="8" autocomplete="new-password"></label>
+        <div class="end"><button class="btn primary">Change password</button></div>
+      </form>
+    </main>
+  </div>
+  <script src="Js/api.js"></script>
+  <script src="Js/account.js"></script>
+</body>
+</html>

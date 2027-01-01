@@ -222,3 +222,11 @@
             padding: 24px;
         }
 }
+
+/* Dark, blurred login background */
+body.login-page { background: none; }
+body.login-page::before {
+    content: ""; position: fixed; inset: -24px; z-index: -1;
+    background: url("../image/bg-login.png") center / cover no-repeat;
+    filter: blur(8px) brightness(0.4);
+}
