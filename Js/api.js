@@ -57,8 +57,11 @@ const Api = (() => {
     }
     const date = (v) => new Date(v.length === 10 ? v + "T00:00:00" : v)
         .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-    const photo = (item) => item.image_url ? API_BASE + item.image_url : "image/hero-image/logo.png";
+    const photo = (item) => item.image_url ? API_BASE + item.image_url : "image/no-image.svg";
     const link = (item) => "item-detail.html?id=" + item.id;
+
+    const when = (item) => (item.type === "lost" ? "Lost " : "Found ") + date(item.date_event) +
+        (item.returned_at ? " · Returned " + date(item.returned_at) : "");
 
     function badge(item) {
         if (item.status === "returned") return { cls: "claimed", text: "Returned" };
@@ -71,6 +74,7 @@ const Api = (() => {
     function card(item) {
         const a = el("a", "browse-item-card browse-item-link");
         a.href = link(item);
+        a.dataset.group = item.status === "returned" ? "returned" : item.type;
         const img = el("img", "item-showcase-image");
         img.src = photo(item);
         img.alt = item.title;
@@ -82,10 +86,10 @@ const Api = (() => {
             badges,
             el("h2", "", item.title),
             el("p", "item-showcase-category", item.category || "Other"),
-            el("p", "item-showcase-meta", "📍 " + item.location),
-            el("p", "item-showcase-meta", "🗓️ " + date(item.date_event)),
+            el("p", "item-showcase-meta", item.location),
+            el("p", "item-showcase-meta", when(item)),
             el("p", "item-showcase-description", item.description || ""),
-            el("span", "item-showcase-action", "View Details")
+            el("span", "item-showcase-action ui-detail-btn", "View details")
         );
         a.append(img, content);
         return a;
@@ -125,5 +129,5 @@ const Api = (() => {
         fill(select, meta.categories);
     }
 
-    return { user, logout, saveLogin, goToLogin, request, el, date, photo, link, badge, card, PLACES, fill, fillCategories };
+    return { user, logout, saveLogin, goToLogin, request, el, date, when, photo, link, badge, card, PLACES, fill, fillCategories };
 })();
